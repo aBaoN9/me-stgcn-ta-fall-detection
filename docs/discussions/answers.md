@@ -4,6 +4,8 @@ File do người điều phối cập nhật trên `main`. Thành viên fetch v�
 
 ## Snapshot
 
+- **30/11/2026:** `GB-20261130-001` nghiệm thu bốn đối chứng nghiên cứu của Tùng từ PR #6; không merge PR, không đổi A3 triển khai hoặc FallScope.
+
 - **Hiện hành 24/11/2026:** `GB-20261124-001` giao Tùng năm model đầu, Đức năm model sau; triển khai và train với đầu vào/recipe/đánh giá chung A3. Đây là mở rộng nhiệm vụ mới, thay hạn chế Đức không đổi backbone cho track này. Xem [hướng dẫn đầy đủ](../research/modern-model-benchmark.md); các snapshot trước là lịch sử, không dùng để chặn nhiệm vụ mới.
 
 - Cập nhật 23/11/2026: nghiệm thu/merge SkateFormer adapted small qua PR #4; tích hợp demo FallScope theo yêu cầu mới Gia Bảo, thay trạng thái hoãn demo nhưng không khôi phục PoseLab/giao lại WEB-01/WEB-02. Tuning local vẫn tách khỏi lần publish này; deployment/bài/hạn Đức giữ nguyên. Chi tiết `GB-20261123-001` dưới đây; các snapshot có ngày cũ là lịch sử.
@@ -15,6 +17,12 @@ File do người điều phối cập nhật trên `main`. Thành viên fetch v�
 - Cả hai không chờ duyệt M0/chọn phương án/kiến trúc/review lại trước full trong nhiệm vụ; tự ghi và khóa phương án, sửa lỗi và kiểm tra đạt. Quyền chạy không phải nghiệm thu code/kết quả.
 - Chưa cấp quyền đổi dataset/giao thức chung, tiêu tiền GPU hoặc thay model/backend triển khai. Thiếu input/quyền/tài nguyên thì báo blocker thật, không chờ duyệt kỹ thuật đã được cấp quyền.
 - Quy trình chung: [kênh trao đổi](README.md).
+
+## GB-20261130-001 - Nghiệm thu bốn đối chứng của Tùng
+
+- Gia Bảo chốt **`ACCEPTED_BENCHMARK`** cho các bản chuyển thể CE của CascadeFormer, DHA-eGCN, Hyper-GCN và ProtoGCN trong PR #6, tại `fa3c9d6fe92c262490f0f05492d3039a6f2623d2`. [Bộ bằng chứng của Tùng](https://github.com/aBaoN9/me-stgcn-ta-fall-detection/tree/fa3c9d6fe92c262490f0f05492d3039a6f2623d2/results/modern_benchmark_tung/tung-modern-20261127) giữ nguyên; mô hình còn lại không thuộc quyết định này.
+- Review khớp 383 tệp theo manifest, bốn input chuẩn và giao thức chung: 160 clip, Nested LOSO, seed 42/142/242, ngưỡng 0,5. Bốn đối chứng và A3 chạy lại có 240 lượt full, 20 lượt smoke; nạp lại 65 checkpoint trên CPU, không đổi quyết định phân loại. Tính lại chỉ số từ dự đoán gốc, 15 kiểm thử và repository checker đều đạt. Không huấn luyện lại hoặc xác nhận lại độ trễ trên CUDA.
+- README ghi trạng thái của bốn đối chứng và giữ một dòng A3 chính. Khi so bốn đối chứng, dùng A3 chạy cùng đợt (Accuracy 88,96%), không dùng A3 89,38% ở benchmark trước. Nghiệm thu kết quả nghiên cứu, không merge PR, nhập mã/checkpoint, thay A3 triển khai hoặc thêm mô hình vào FallScope.
 
 ## GB-20261124-001 - Giao 10 model, cùng đầu vào và thang đánh giá A3
 

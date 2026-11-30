@@ -8,7 +8,7 @@ README mô tả **hiện trạng được tích hợp trên main**, không phả
 
 ## Hiện trạng
 
-- **Năm model nghiên cứu đã nghiệm thu:** ME-STGCN-TA A3, TCN small v2, GRU small v2, CTR-GCN adapted và SkateFormer adapted small; có đủ 60 checkpoint fold và dự đoán để kiểm tra lại.
+- **Nghiệm thu benchmark:** bốn đối chứng mới của Tùng đã được duyệt cho nghiên cứu. FallScope vẫn dùng năm mô hình đã tích hợp, với A3 là mặc định.
 - **FallScope chạy local:** upload/phát video, skeleton, chuyển model, biểu đồ đồng bộ, tóm tắt/xuất báo cáo, tiến độ/hủy và lịch sử chỉ lưu khi người dùng chọn. Chưa triển khai công khai.
 - **Hai baseline:** Motion-SVM và ST-GCN ba kênh có notebook lịch sử, nhưng chưa có checkpoint đã kiểm chứng cho demo; xuất hiện đầu danh sách và chưa cho suy luận.
 - **Tuning A3 là track riêng:** runner/Kaggle trên `giabao` và bộ lưu local PARTIAL chưa được tích hợp/nghiệm thu trên main; thiếu weights/raw OOF nên không dùng để suy luận hoặc thay kết quả đã nhận.
@@ -29,24 +29,23 @@ Chi tiết: [giao thức](docs/research-protocol.md), [kiểm chứng thành ph�
 
 ## Kết quả benchmark hiện hành
 
-**So sánh trong cùng đợt:** A3 có hai dòng vì được huấn luyện lại cho đợt CE. Cả hai đợt dùng 160 clip GMDCSA-24, Nested LOSO trên bốn người và ngưỡng 0,5. Kết quả là trung bình ± độ lệch chuẩn mẫu (%) qua ba seed 42/142/242.
+Kết quả trên 160 clip GMDCSA-24, Nested LOSO theo bốn người, ngưỡng 0,5. Các số là trung bình ± độ lệch chuẩn mẫu (%) qua ba seed 42/142/242.
 
-| Mô hình | Đợt | Accuracy | Sensitivity | Specificity | F1 Fall |
+| Mô hình | Trạng thái | Accuracy | Sensitivity | Specificity | F1 Fall |
 |---|---|---:|---:|---:|---:|
 | ![ME-STGCN-TA · A3](https://img.shields.io/badge/ME--STGCN--TA%20%C2%B7%20A3-DAFBE1?style=flat-square) | Đã nghiệm thu | 89,38 ± 2,50 | 92,41 ± 2,53 | 86,42 ± 2,47 | 89,57 ± 2,45 |
 | TCN · Small v2 | Đã nghiệm thu | 91,04 ± 0,72 | 94,09 ± 2,64 | 88,07 ± 2,57 | 91,20 ± 0,75 |
 | GRU · Small v2 | Đã nghiệm thu | 89,58 ± 1,57 | 91,14 ± 2,19 | 88,07 ± 1,89 | 89,62 ± 1,60 |
 | CTR-GCN · Adapted | Đã nghiệm thu | 88,54 ± 2,01 | 89,03 ± 1,46 | 88,07 ± 2,57 | 88,48 ± 1,95 |
 | SkateFormer · Adapted small | Đã nghiệm thu | 84,17 ± 1,30 | 84,81 ± 5,06 | 83,54 ± 2,57 | 84,05 ± 1,87 |
-| ![ME-STGCN-TA · A3](https://img.shields.io/badge/ME--STGCN--TA%20%C2%B7%20A3-DAFBE1?style=flat-square) | CE | 88,96 ± 2,19 | 90,30 ± 1,46 | 87,65 ± 3,27 | 88,99 ± 2,09 |
-| CascadeFormer | CE | 86,67 ± 1,57 | 89,45 ± 1,93 | 83,95 ± 4,94 | 86,91 ± 1,11 |
-| DHA-eGCN | CE | 83,33 ± 3,08 | 81,01 ± 8,30 | 85,60 ± 2,85 | 82,62 ± 4,00 |
-| Hyper-GCN | CE | 87,29 ± 1,57 | 88,61 ± 5,06 | 86,01 ± 3,97 | 87,29 ± 1,86 |
-| ProtoGCN | CE | 86,88 ± 2,72 | 90,72 ± 5,27 | 83,13 ± 0,71 | 87,17 ± 2,99 |
+| CascadeFormer | Đã nghiệm thu | 86,67 ± 1,57 | 89,45 ± 1,93 | 83,95 ± 4,94 | 86,91 ± 1,11 |
+| DHA-eGCN | Đã nghiệm thu | 83,33 ± 3,08 | 81,01 ± 8,30 | 85,60 ± 2,85 | 82,62 ± 4,00 |
+| Hyper-GCN | Đã nghiệm thu | 87,29 ± 1,57 | 88,61 ± 5,06 | 86,01 ± 3,97 | 87,29 ± 1,86 |
+| ProtoGCN | Đã nghiệm thu | 86,88 ± 2,72 | 90,72 ± 5,27 | 83,13 ± 0,71 | 87,17 ± 2,99 |
 
-Các dòng CE là trích chọn từ PR #6, gồm bốn bản chuyển thể huấn luyện bằng cross-entropy và A3 đối chứng. Mã và checkpoint đợt này không được đưa vào FallScope.
+**Mốc so sánh:** Bốn dòng cuối là kết quả chọn lọc từ PR #6. Tùng huấn luyện lại A3 cùng lượt với bốn mô hình này (**88,96% Accuracy**); dùng mốc đó để so trực tiếp, không dùng 89,38% ở dòng A3 của đợt trước. Bốn đối chứng được nghiệm thu cho nghiên cứu, không đưa vào FallScope.
 
-**Nguồn:** [Kết quả đã nghiệm thu](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/README.md) · [Độ trễ forward GPU](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/comparison/comparison_latency.csv) · [Kết quả đầy đủ đợt CE của Tùng](https://github.com/aBaoN9/me-stgcn-ta-fall-detection/tree/fa3c9d6fe92c262490f0f05492d3039a6f2623d2/results/modern_benchmark_tung/tung-modern-20261127).
+**Nguồn:** [Benchmark trước](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/README.md) · [Độ trễ forward GPU](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/comparison/comparison_latency.csv) · [Benchmark đầy đủ của Tùng](https://github.com/aBaoN9/me-stgcn-ta-fall-detection/tree/fa3c9d6fe92c262490f0f05492d3039a6f2623d2/results/modern_benchmark_tung/tung-modern-20261127).
 
 ## Chạy FallScope
 
@@ -85,7 +84,7 @@ Muốn chạy thí nghiệm mới: đọc [bắt đầu local/Kaggle](docs/train
 
 | Thành viên | Nhánh | Hiện trạng trên main |
 |---|---|---|
-| [Tùng](docs/tasks/dinhtung.md) | `dinhtung` | Đã nộp benchmark CE ở PR #6; README trích bốn đối chứng cùng A3. Các benchmark cũ vẫn giữ nguyên; [báo cáo trên main](docs/reports/dinhtung.md) |
+| [Tùng](docs/tasks/dinhtung.md) | `dinhtung` | Đã nghiệm thu bốn đối chứng nghiên cứu từ PR #6; giữ nguyên các benchmark cũ và A3 triển khai. |
 | [Đức](docs/tasks/vinhduc.md) | `vinhduc` | Nhiệm vụ mới: train SkateFormer, BlockGCN, DeGCN, JT-GraphFormer, DS-GCN; giữ bài contribution riêng; [báo cáo](docs/reports/vinhduc.md) |
 | [Gia Bảo](docs/tasks/giabao.md) | `giabao` | Phát triển/tuning/demo, review và điều phối tích hợp; [báo cáo](docs/reports/giabao.md) |
 
