@@ -9,7 +9,6 @@ README mô tả **hiện trạng được tích hợp trên main**, không phả
 ## Hiện trạng
 
 - **Năm model nghiên cứu đã nghiệm thu:** ME-STGCN-TA A3, TCN small v2, GRU small v2, CTR-GCN adapted và SkateFormer adapted small; có đủ 60 checkpoint fold và dự đoán để kiểm tra lại.
-- **Benchmark CE cùng giao thức:** README tóm tắt bốn backbone chuyển thể và A3 huấn luyện lại cùng lượt. Mã và kết quả gốc của đợt này nằm ở PR #6, chưa tích hợp vào `main` hay FallScope.
 - **FallScope chạy local:** upload/phát video, skeleton, chuyển model, biểu đồ đồng bộ, tóm tắt/xuất báo cáo, tiến độ/hủy và lịch sử chỉ lưu khi người dùng chọn. Chưa triển khai công khai.
 - **Hai baseline:** Motion-SVM và ST-GCN ba kênh có notebook lịch sử, nhưng chưa có checkpoint đã kiểm chứng cho demo; xuất hiện đầu danh sách và chưa cho suy luận.
 - **Tuning A3 là track riêng:** runner/Kaggle trên `giabao` và bộ lưu local PARTIAL chưa được tích hợp/nghiệm thu trên main; thiếu weights/raw OOF nên không dùng để suy luận hoặc thay kết quả đã nhận.
@@ -30,52 +29,24 @@ Chi tiết: [giao thức](docs/research-protocol.md), [kiểm chứng thành ph�
 
 ## Kết quả benchmark hiện hành
 
-Nguồn tổng hợp: [so sánh năm model](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/comparison/comparison_fixed_mean_std.csv). Đơn vị các tỷ lệ là **%**, ghi mean ± SD; latency là **ms** từ lượt đo chung mới nhất cho cả năm model, không trộn các lượt đo cũ.
+**So sánh trong cùng đợt:** A3 có hai dòng vì được huấn luyện lại cho đợt CE. Cả hai đợt dùng 160 clip GMDCSA-24, Nested LOSO trên bốn người và ngưỡng 0,5. Kết quả là trung bình ± độ lệch chuẩn mẫu (%) qua ba seed 42/142/242.
 
-| Mô hình | Accuracy ± SD | Sensitivity ± SD | Specificity ± SD | F1 ± SD | GPU median forward |
-|---|---:|---:|---:|---:|---:|
-| ![ME-STGCN-TA · A3](https://img.shields.io/badge/ME--STGCN--TA%20%C2%B7%20A3-DAFBE1?style=flat-square) | 89,38 ± 2,50 | 92,41 ± 2,53 | 86,42 ± 2,47 | 89,57 ± 2,45 | 4,006 |
-| TCN · Small v2 | 91,04 ± 0,72 | 94,09 ± 2,64 | 88,07 ± 2,57 | 91,20 ± 0,75 | 3,494 |
-| GRU · Small v2 | 89,58 ± 1,57 | 91,14 ± 2,19 | 88,07 ± 1,89 | 89,62 ± 1,60 | 0,700 |
-| CTR-GCN · Adapted | 88,54 ± 2,01 | 89,03 ± 1,46 | 88,07 ± 2,57 | 88,48 ± 1,95 | 5,058 |
-| SkateFormer · Adapted small | 84,17 ± 1,30 | 84,81 ± 5,06 | 83,54 ± 2,57 | 84,05 ± 1,87 | 6,772 |
+| Mô hình | Đợt | Accuracy | Sensitivity | Specificity | F1 Fall |
+|---|---|---:|---:|---:|---:|
+| ![ME-STGCN-TA · A3](https://img.shields.io/badge/ME--STGCN--TA%20%C2%B7%20A3-DAFBE1?style=flat-square) | Đã nghiệm thu | 89,38 ± 2,50 | 92,41 ± 2,53 | 86,42 ± 2,47 | 89,57 ± 2,45 |
+| TCN · Small v2 | Đã nghiệm thu | 91,04 ± 0,72 | 94,09 ± 2,64 | 88,07 ± 2,57 | 91,20 ± 0,75 |
+| GRU · Small v2 | Đã nghiệm thu | 89,58 ± 1,57 | 91,14 ± 2,19 | 88,07 ± 1,89 | 89,62 ± 1,60 |
+| CTR-GCN · Adapted | Đã nghiệm thu | 88,54 ± 2,01 | 89,03 ± 1,46 | 88,07 ± 2,57 | 88,48 ± 1,95 |
+| SkateFormer · Adapted small | Đã nghiệm thu | 84,17 ± 1,30 | 84,81 ± 5,06 | 83,54 ± 2,57 | 84,05 ± 1,87 |
+| ![ME-STGCN-TA · A3](https://img.shields.io/badge/ME--STGCN--TA%20%C2%B7%20A3-DAFBE1?style=flat-square) | CE | 88,96 ± 2,19 | 90,30 ± 1,46 | 87,65 ± 3,27 | 88,99 ± 2,09 |
+| CascadeFormer | CE | 86,67 ± 1,57 | 89,45 ± 1,93 | 83,95 ± 4,94 | 86,91 ± 1,11 |
+| DHA-eGCN | CE | 83,33 ± 3,08 | 81,01 ± 8,30 | 85,60 ± 2,85 | 82,62 ± 4,00 |
+| Hyper-GCN | CE | 87,29 ± 1,57 | 88,61 ± 5,06 | 86,01 ± 3,97 | 87,29 ± 1,86 |
+| ProtoGCN | CE | 86,88 ± 2,72 | 90,72 ± 5,27 | 83,13 ± 0,71 | 87,17 ± 2,99 |
 
-- **TCN** cao nhất về Accuracy, Sensitivity và F1 trung bình trong bảng; không cần chọn chỉ số/seed có lợi để phủ nhận kết quả này.
-- **GRU** nhanh nhất trong phép đo forward chung. A3 có Sensitivity cao hơn GRU nhưng chậm hơn; thắng một chỉ số không đồng nghĩa thắng mọi mặt.
-- **SkateFormer adapted small** có 22.820 tham số so với A3 422.871, nhưng Accuracy/Sensitivity thấp hơn và forward chậm hơn. Đây là kết quả nghiên cứu bổ sung âm hợp lệ, không phải lý do bắt train lại hoặc đổi model triển khai.
-- **CTR-GCN và SkateFormer là các adaptation**, không phải tái lập đầy đủ kiến trúc/kết quả trong paper gốc.
+Các dòng CE là trích chọn từ PR #6, gồm bốn bản chuyển thể huấn luyện bằng cross-entropy và A3 đối chứng. Mã và checkpoint đợt này không được đưa vào FallScope.
 
-[Chi tiết latency/parameters](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/comparison/comparison_latency.csv): RTX 3050 Laptop GPU, batch 1, seed 42/subject 1, 30 warm-up và 200 lần đo. Đây là **model-only**, không gồm MediaPipe, decode, tạo feature, truyền dữ liệu hoặc UI; không so trực tiếp với CPU/end-to-end trên demo. Các số GPU là phép đo đã nộp của Tùng, không phải lượt benchmark mới do demo chạy.
-
-### Đối chứng CE cùng giao thức với A3
-
-Trích bốn backbone chuyển thể (chỉ dùng cross-entropy) từ benchmark của Tùng. Đây là bảng chọn lọc, không phải bảng xếp hạng toàn bộ đợt. **A3 được huấn luyện lại cùng lượt** trên RTX 3050 Laptop, không lấy số A3 ở bảng trước. Cả năm dòng dùng cùng đầu vào v2 `(N, 8, 32, 33)`, 160 clip GMDCSA-24, Nested LOSO trên bốn người, seed 42/142/242, cùng thiết lập huấn luyện và ngưỡng cố định 0,5.
-
-Các tỷ lệ là **%**, ghi trung bình ± độ lệch chuẩn mẫu của ba seed. F1 là F1 lớp Fall. FP/FN là số lượt báo nhầm/bỏ sót cộng qua ba seed trên cùng 160 clip, không phải 480 clip độc lập.
-
-| Mô hình | Accuracy ± SD | Sensitivity ± SD | Specificity ± SD | F1 Fall ± SD | FP / FN |
-|---|---:|---:|---:|---:|---:|
-| ![ME-STGCN-TA · A3](https://img.shields.io/badge/ME--STGCN--TA%20%C2%B7%20A3-DAFBE1?style=flat-square) | 88,96 ± 2,19 | 90,30 ± 1,46 | 87,65 ± 3,27 | 88,99 ± 2,09 | 30 / 23 |
-| CascadeFormer · CE-adapted | 86,67 ± 1,57 | 89,45 ± 1,93 | 83,95 ± 4,94 | 86,91 ± 1,11 | 39 / 25 |
-| DHA-eGCN · CE-adapted | 83,33 ± 3,08 | 81,01 ± 8,30 | 85,60 ± 2,85 | 82,62 ± 4,00 | 35 / 45 |
-| Hyper-GCN · CE-adapted | 87,29 ± 1,57 | 88,61 ± 5,06 | 86,01 ± 3,97 | 87,29 ± 1,86 | 34 / 27 |
-| ProtoGCN · CE-adapted | 86,88 ± 2,72 | 90,72 ± 5,27 | 83,13 ± 0,71 | 87,17 ± 2,99 | 41 / 22 |
-
-ProtoGCN bỏ sót ít hơn A3 một lượt nhưng báo nhầm nhiều hơn 11 lượt. Các đối chứng là bản thu gọn, không tái lập thiết lập của paper gốc. Bốn người đã xuất hiện trong các nghiên cứu trước; chưa có tập xác nhận độc lập.
-
-[Giao thức chung](docs/research/modern-model-benchmark.md) · [Kết quả đầy đủ và bằng chứng gốc của Tùng](https://github.com/aBaoN9/me-stgcn-ta-fall-detection/tree/fa3c9d6fe92c262490f0f05492d3039a6f2623d2/results/modern_benchmark_tung/tung-modern-20261127) tại commit `fa3c9d6` (PR #6).
-
-### Bằng chứng và tái lập
-
-| Bộ kết quả đã nhận | Full fits mới | Checkpoint full | Mã và hướng dẫn |
-|---|---:|---:|---|
-| [TCN–A3](results/backbone_benchmark/tung-m2-rtx3050-20261120-165523/README.md) | 96 | 24 | [Runner benchmark](training/backbone_benchmark/README.md) |
-| [GRU/CTR-GCN](results/backbone_benchmark/tung-gru-ctr-rtx3050-20261120-233932/README.md) | 96 | 24 | [Runner supplement](training/backbone_benchmark/supplement/README.md) |
-| [SkateFormer](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/README.md) | 48 | 12 | [Runner SkateFormer](training/backbone_benchmark/skate/README.md) |
-
-Các bộ giữ config/code/input hash, checkpoint, split, dự đoán, log và manifest riêng. Bảng năm model tái sử dụng A3/TCN/GRU/CTR-GCN đã nhận, không gọi là train lại đồng thời cả năm. Smoke có checkpoint/bằng chứng riêng, không tính vào fits/checkpoint full hoặc kết quả khoa học.
-
-Notebook [07](notebooks/07-component-ablation.ipynb)/[08](notebooks/08-timing-ablation.ipynb) và kết quả kiểm chứng thành phần/thời gian vẫn được giữ nguyên, nhưng là thí nghiệm khác, không gộp vào bảng backbone trên. Định nghĩa metric và protocol xem [phương pháp](docs/methodology.md).
+**Nguồn:** [Kết quả đã nghiệm thu](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/README.md) · [Độ trễ forward GPU](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/comparison/comparison_latency.csv) · [Kết quả đầy đủ đợt CE của Tùng](https://github.com/aBaoN9/me-stgcn-ta-fall-detection/tree/fa3c9d6fe92c262490f0f05492d3039a6f2623d2/results/modern_benchmark_tung/tung-modern-20261127).
 
 ## Chạy FallScope
 
