@@ -6,7 +6,7 @@ Dự án nghiên cứu phân loại video một người thành **té ngã (Fall
 
 ## Kết quả chính
 
-**GMDCSA-24 v2.1:** 160 clip (79 Fall, 81 ADL theo manifest), 4 người. Đánh giá phân loại **cả clip** trên CPU với Nested LOSO: mỗi lượt giữ riêng một người để test, chọn epoch hoặc siêu tham số chỉ trong dữ liệu của những người còn lại. Điểm là trung bình ± độ lệch chuẩn mẫu (%) qua 5 seed: `42`, `142`, `242`, `342`, `442`.
+**GMDCSA-24 v2.1:** 160 clip (79 Fall, 81 ADL theo manifest), 4 người. Đánh giá phân loại **cả clip** với Nested LOSO: mỗi lượt giữ riêng một người để test, chọn epoch hoặc siêu tham số chỉ trong dữ liệu của những người còn lại. Điểm là trung bình ± độ lệch chuẩn mẫu (%) qua 5 seed: `42`, `142`, `242`, `342`, `442`. BA là trung bình tỷ lệ nhận đúng lớp ngã và tỷ lệ nhận đúng lớp ADL.
 
 | Vai trò | Cấu hình | Accuracy | Balanced Accuracy | Recall Fall | F1 Fall |
 |---|---|---:|---:|---:|---:|
@@ -18,19 +18,11 @@ Dự án nghiên cứu phân loại video một người thành **té ngã (Fall
 
 `no_crop` tắt cắt đoạn theo thời gian khi **huấn luyện**, không phải bỏ cắt vùng người trong ảnh. Cải tiến 1 dùng lại crop theo thời gian của A3 gốc. Cải tiến 2 giữ crop và đổi cách tính vận tốc khớp từ sai phân lùi sang sai phân trung tâm. Cả ba cấu hình giữ cùng kiến trúc A3.
 
-`velocity_central` cao hơn A3 có crop **1,49 điểm phần trăm Balanced Accuracy**, và cao hơn ở **4/5 seed** trong lượt CPU mở rộng. Biến thể này được chọn từ một lượt khảo sát trên dữ liệu đã xem, chưa được xác nhận trên tập độc lập. Năm seed dùng lại cùng 160 clip; Motion-SVM cho cùng kết quả vì cấu hình này tất định với các split cố định.
+`velocity_central` cao hơn A3 có crop **1,49 điểm phần trăm Balanced Accuracy** và cao hơn ở **4/5 seed**. Đây là kết quả cao nhất trong năm cấu hình trình bày, không phải hạng nhất tuyệt đối trong toàn bộ lượt khảo sát mở rộng. Biến thể được chọn trên dữ liệu đã xem, chưa được xác nhận trên tập độc lập. Năm seed dùng lại cùng 160 clip; Motion-SVM cho cùng kết quả vì cấu hình này tất định với các split cố định.
 
 ### Checkpoint
 
-| Cấu hình | File đã lưu trên máy của nhóm |
-|---|---|
-| Motion-SVM | `motion_svm.joblib` |
-| Vanilla ST-GCN | `stgcn.pt` |
-| A3 `no_crop` | `no_crop.pt` |
-| A3 có crop | `a3.pt` |
-| A3 + `velocity_central` (CPU) | `velocity_central.pt` |
-
-Đã kiểm SHA-256 và nạp lại cả 5 file trên CPU. Đây là các bản train lại trên **toàn bộ 160 clip**, không phải checkpoint từng fold dùng để tính bảng điểm. Các file này chưa được đưa vào GitHub hay FallScope trong lần cập nhật tài liệu này; khi dùng `velocity_central` cần khớp cả bước tính vận tốc, không chỉ thay file `.pt`. [Xem nguồn kết quả và phạm vi kiểm tra](docs/nhat-ky/2026-12.md).
+Tải năm bộ trọng số và xem đầu vào, ngưỡng, cách phân biệt từng bản tại [models/full_clip](models/full_clip/README.md). Checkpoint được huấn luyện lại trên **toàn bộ 160 clip**, không phải các trọng số từng fold dùng để tính bảng trên. Bộ tải hỗ trợ đặc trưng **toàn clip**; chưa gắn vào FallScope hay thay trọng số triển khai.
 
 ## Phương pháp và dữ liệu
 

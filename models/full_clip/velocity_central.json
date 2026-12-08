@@ -1,0 +1,54 @@
+{
+  "model": "velocity_central",
+  "file": "velocity_central.pt",
+  "checkpoint_sha256": "ab6fc55126bc550e4619b0f9b057081ab19d98c4e3132f274e5e051269c3d638",
+  "training_clips": 160,
+  "epochs": 11,
+  "reload": "PASS",
+  "history": [
+    {
+      "epoch": 1,
+      "train_weighted_loss": 0.6046501353383065
+    },
+    {
+      "epoch": 2,
+      "train_weighted_loss": 0.39695253446698187
+    },
+    {
+      "epoch": 3,
+      "train_weighted_loss": 0.27599139511585236
+    },
+    {
+      "epoch": 4,
+      "train_weighted_loss": 0.23963500410318375
+    },
+    {
+      "epoch": 5,
+      "train_weighted_loss": 0.17727383971214294
+    },
+    {
+      "epoch": 6,
+      "train_weighted_loss": 0.187195410951972
+    },
+    {
+      "epoch": 7,
+      "train_weighted_loss": 0.15426016524434089
+    },
+    {
+      "epoch": 8,
+      "train_weighted_loss": 0.14310927987098693
+    },
+    {
+      "epoch": 9,
+      "train_weighted_loss": 0.1257558211684227
+    },
+    {
+      "epoch": 10,
+      "train_weighted_loss": 0.12252089073881507
+    },
+    {
+      "epoch": 11,
+      "train_weighted_loss": 0.1743725214153528
+    }
+  ]
+}

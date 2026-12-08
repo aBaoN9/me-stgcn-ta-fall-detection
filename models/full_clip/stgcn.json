@@ -1,0 +1,98 @@
+{
+  "candidate": "stgcn",
+  "seed": 42,
+  "purpose": "demo_all_subjects",
+  "training_clips": 160,
+  "epochs": 16,
+  "fold_refit_epochs": [
+    30,
+    5,
+    18,
+    20,
+    27,
+    7,
+    7,
+    13,
+    20,
+    19,
+    16,
+    27,
+    17,
+    15,
+    15,
+    10,
+    14,
+    10,
+    11,
+    17
+  ],
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_weighted_loss": 0.5907308429479599
+    },
+    {
+      "epoch": 2,
+      "train_weighted_loss": 0.4065172150731087
+    },
+    {
+      "epoch": 3,
+      "train_weighted_loss": 0.46080527305603025
+    },
+    {
+      "epoch": 4,
+      "train_weighted_loss": 0.40860296338796614
+    },
+    {
+      "epoch": 5,
+      "train_weighted_loss": 0.35787233114242556
+    },
+    {
+      "epoch": 6,
+      "train_weighted_loss": 0.34287548810243607
+    },
+    {
+      "epoch": 7,
+      "train_weighted_loss": 0.36886936873197557
+    },
+    {
+      "epoch": 8,
+      "train_weighted_loss": 0.3222704142332077
+    },
+    {
+      "epoch": 9,
+      "train_weighted_loss": 0.3130310356616974
+    },
+    {
+      "epoch": 10,
+      "train_weighted_loss": 0.3547651991248131
+    },
+    {
+      "epoch": 11,
+      "train_weighted_loss": 0.30514446645975113
+    },
+    {
+      "epoch": 12,
+      "train_weighted_loss": 0.27798631638288496
+    },
+    {
+      "epoch": 13,
+      "train_weighted_loss": 0.24187723323702812
+    },
+    {
+      "epoch": 14,
+      "train_weighted_loss": 0.27089710012078283
+    },
+    {
+      "epoch": 15,
+      "train_weighted_loss": 0.2740769602358341
+    },
+    {
+      "epoch": 16,
+      "train_weighted_loss": 0.26032751202583315
+    }
+  ],
+  "threshold": 0.5,
+  "checkpoint_sha256": "6957ca2048afd20a0a4449dd1e76dacea0ece78c10af5e1a43591935f419c4a9",
+  "reload": "PASS"
+}

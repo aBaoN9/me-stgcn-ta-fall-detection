@@ -1,0 +1,78 @@
+{
+  "candidate": "no_crop",
+  "seed": 42,
+  "purpose": "demo_all_subjects",
+  "training_clips": 160,
+  "epochs": 11,
+  "fold_refit_epochs": [
+    9,
+    12,
+    11,
+    17,
+    8,
+    6,
+    12,
+    12,
+    7,
+    7,
+    11,
+    10,
+    17,
+    7,
+    7,
+    16,
+    7,
+    12,
+    12,
+    12
+  ],
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_weighted_loss": 0.6312500089406967
+    },
+    {
+      "epoch": 2,
+      "train_weighted_loss": 0.2999418415129185
+    },
+    {
+      "epoch": 3,
+      "train_weighted_loss": 0.22644426636397838
+    },
+    {
+      "epoch": 4,
+      "train_weighted_loss": 0.19755102545022965
+    },
+    {
+      "epoch": 5,
+      "train_weighted_loss": 0.17913053706288337
+    },
+    {
+      "epoch": 6,
+      "train_weighted_loss": 0.15194744914770125
+    },
+    {
+      "epoch": 7,
+      "train_weighted_loss": 0.13973729275166988
+    },
+    {
+      "epoch": 8,
+      "train_weighted_loss": 0.17553846277296542
+    },
+    {
+      "epoch": 9,
+      "train_weighted_loss": 0.10813652202486992
+    },
+    {
+      "epoch": 10,
+      "train_weighted_loss": 0.08939360156655311
+    },
+    {
+      "epoch": 11,
+      "train_weighted_loss": 0.12467574793845415
+    }
+  ],
+  "threshold": 0.5,
+  "checkpoint_sha256": "90f8005e89522e5facf2a85c19944a6dac9dc14b46afb26318df2d0c8a1ce426",
+  "reload": "PASS"
+}
