@@ -17,19 +17,7 @@ Trên Linux/macOS, thay `.\.venv\Scripts\python` bằng `.venv/bin/python`. Lệ
 
 ## Phương pháp và dữ liệu
 
-```mermaid
-flowchart TD
-    A["GMDCSA-24 v2.1: 160 clip, 79 ngã, 81 ADL, 4 nhóm chủ thể"] --> B["MediaPipe Pose: 33 mốc, lưu mặt nạ phát hiện trực tiếp"]
-    B --> C["Xử lý pose thiếu, lấy 32 mốc, chuẩn hóa theo hông và thân"]
-    C --> S["49 thống kê chuyển động → Motion-SVM"]
-    C --> G["3 kênh tư thế → Vanilla ST-GCN"]
-    C --> M["8 kênh tư thế và chuyển động → ME-STGCN-TA có chú ý"]
-    M --> V["Không cắt đoạn / Cắt đoạn khi huấn luyện / Cắt đoạn + sai phân trung tâm"]
-    S --> R["Kết quả toàn clip: Ngã hoặc ADL"]
-    G --> R
-    V --> R
-    R --> E["Đánh giá theo chủ thể: Nested LOSO, 5 seed"]
-```
+![Luồng từ dữ liệu GMDCSA-24 qua MediaPipe Pose và tiền xử lý đến năm cấu hình dự đoán độc lập trên toàn clip. Đánh giá Nested LOSO theo chủ thể qua năm seed.](docs/phuong-phap-va-du-lieu.png)
 
 Thông tin chi tiết: [dữ liệu](data/README.md) · [phương pháp](docs/methodology.md) · [checkpoint](models/full_clip/README.md).
 
