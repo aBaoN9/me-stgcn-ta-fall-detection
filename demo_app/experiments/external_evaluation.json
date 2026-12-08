@@ -1,0 +1,1447 @@
+{
+  "models": [
+    "motion_svm",
+    "stgcn",
+    "no_crop",
+    "a3",
+    "velocity_central"
+  ],
+  "clips": [
+    {
+      "id": "cauca-dark-fall",
+      "label": "Ngã sang trái trong cảnh tối",
+      "kind": "Fall",
+      "dataset": "CAUCAFall",
+      "group": "cauca",
+      "sha256": "1cee7cf41c443ef7eed48fd13f29aade20d0ba0c81de96659d1fdc232f68bb0b",
+      "quality": {
+        "frames": 202,
+        "pose_coverage": 0.5247524752475248,
+        "sampled_frames_with_direct_pose": 17
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 0.23710463709485485,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.9818427562713623,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9085014462471008,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.33199605345726013,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.42646273970603943,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "cauca-dark-pickup",
+      "label": "Cúi nhặt đồ trong cảnh tối",
+      "kind": "ADL",
+      "dataset": "CAUCAFall",
+      "group": "cauca",
+      "sha256": "d35d2d12038484c5ba13bf6a29f0cbf86598d6b2af17b0f91a56a9cf8087b74c",
+      "quality": {
+        "frames": 266,
+        "pose_coverage": 0.9360902255639098,
+        "sampled_frames_with_direct_pose": 30
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 0.33716399080824844,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.7953612208366394,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.7027613520622253,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.1671151965856552,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.3134630024433136,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "cauca-chair-fall",
+      "label": "Ngã từ tư thế ngồi sau ghế",
+      "kind": "Fall",
+      "dataset": "CAUCAFall",
+      "group": "cauca",
+      "sha256": "b57dfc9e4343a45f2cceb5611258a684509c8fb2bc7af61b9ff69a11915ccf3f",
+      "quality": {
+        "frames": 288,
+        "pose_coverage": 0.9409722222222222,
+        "sampled_frames_with_direct_pose": 31
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 0.42273228237824534,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.7859187126159668,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.28647783398628235,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.19565896689891815,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.14506426453590393,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "cauca-back-fall",
+      "label": "Ngã ngửa nhìn từ trên cao",
+      "kind": "Fall",
+      "dataset": "CAUCAFall",
+      "group": "cauca",
+      "sha256": "2eb23ad84d9a7278facbb0c6c36f7eede91d67f4fffb7c4d1406eea7fbc32848",
+      "quality": {
+        "frames": 119,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -0.8725322520907566,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.2002449929714203,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.023396143689751625,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.0518009215593338,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.02147873118519783,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "cauca-dark-forward",
+      "label": "Ngã về trước trong cảnh tối",
+      "kind": "Fall",
+      "dataset": "CAUCAFall",
+      "group": "cauca",
+      "sha256": "4f3ddface190530214908eb7730b1a31f3fd41513dfecf287cc01720143883ae",
+      "quality": {
+        "frames": 202,
+        "pose_coverage": 0.905940594059406,
+        "sampled_frames_with_direct_pose": 30
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 1.7064944439843936,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.9637594819068909,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9770113825798035,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9948443174362183,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9791600108146667,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "cauca-pickup",
+      "label": "Cúi sâu nhặt đồ cạnh bàn",
+      "kind": "ADL",
+      "dataset": "CAUCAFall",
+      "group": "cauca",
+      "sha256": "3f12cdb598f1eb63d612001c2c21780f205cd57bacc4700bced82476b3903760",
+      "quality": {
+        "frames": 186,
+        "pose_coverage": 0.7580645161290323,
+        "sampled_frames_with_direct_pose": 26
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -0.6719057282760186,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.7857513427734375,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.7766739726066589,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.030966240912675858,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.06154279410839081,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "cauca-kneel",
+      "label": "Hạ người xuống quỳ",
+      "kind": "ADL",
+      "dataset": "CAUCAFall",
+      "group": "cauca",
+      "sha256": "f46d7f1527d8c17090820e06420ce937753f2c55780d0a51fcac1ded3e296120",
+      "quality": {
+        "frames": 208,
+        "pose_coverage": 0.9855769230769231,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -0.9813521921109107,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.7198652625083923,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.0005948327016085386,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.0034121449571102858,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.002597963437438011,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "cauca-hop",
+      "label": "Nhảy trong phòng",
+      "kind": "ADL",
+      "dataset": "CAUCAFall",
+      "group": "cauca",
+      "sha256": "43440c32898706b858c8c3d303aca17a68c7c3e63dfc1cefe5c08c6a9f938ef6",
+      "quality": {
+        "frames": 171,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -2.1414799302217107,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.004274929407984018,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.000571411510463804,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.002824756782501936,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.0028870294336229563,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-fall-01-cam0",
+      "label": "Ngã 01 · góc ngang",
+      "kind": "Fall",
+      "dataset": "URFD",
+      "group": "urfd-horizontal",
+      "sha256": "0083538d0ffa0d3fda99739fab17e5bf418d9af484910075fc98cc5f639954af",
+      "quality": {
+        "frames": 160,
+        "pose_coverage": 0.81875,
+        "sampled_frames_with_direct_pose": 25
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 1.5006784914148104,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.9999089241027832,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 1.0,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9999988079071045,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9999996423721313,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-fall-01-cam1",
+      "label": "Ngã 01 · góc trần",
+      "kind": "Fall",
+      "dataset": "URFD",
+      "group": "urfd-ceiling",
+      "sha256": "1ece05707bc8797afbe9445cff2a2494c2accfe575650758cbee0eae2cd25b77",
+      "quality": {
+        "frames": 160,
+        "pose_coverage": 0.875,
+        "sampled_frames_with_direct_pose": 28
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 0.4960860327354423,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.9987251162528992,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9899157285690308,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9999042749404907,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 1.0,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-fall-02-cam0",
+      "label": "Ngã 02 · góc ngang",
+      "kind": "Fall",
+      "dataset": "URFD",
+      "group": "urfd-horizontal",
+      "sha256": "67676cd26022c6af6c8511ef34cf607f39e7f6c8a1983a9d678d81911eadbfc7",
+      "quality": {
+        "frames": 110,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 1.4879547543816112,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.3963170349597931,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9988192915916443,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.999411940574646,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9992079138755798,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-fall-02-cam1",
+      "label": "Ngã 02 · góc trần",
+      "kind": "Fall",
+      "dataset": "URFD",
+      "group": "urfd-ceiling",
+      "sha256": "83409ebcaf70ce35e9d729c1cce37dc0563b07bf4b31c474ba0ea0675e257af7",
+      "quality": {
+        "frames": 110,
+        "pose_coverage": 0.8545454545454545,
+        "sampled_frames_with_direct_pose": 28
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 1.3072018328219928,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.8897508978843689,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9585855603218079,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9993670582771301,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9998853206634521,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-fall-03-cam0",
+      "label": "Ngã 03 · góc ngang",
+      "kind": "Fall",
+      "dataset": "URFD",
+      "group": "urfd-horizontal",
+      "sha256": "95ea45a8aec87af6b2fdf8a19a634dcf3d418a1bc888ee7d3160500ea7ff0aad",
+      "quality": {
+        "frames": 215,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -0.023343348221562588,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.5039678812026978,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9601766467094421,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.954561173915863,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9612454175949097,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-fall-03-cam1",
+      "label": "Ngã 03 · góc trần",
+      "kind": "Fall",
+      "dataset": "URFD",
+      "group": "urfd-ceiling",
+      "sha256": "b0bccfffadb4397945ef38fd356c3d6d209a144d807d9a01129bd52ec87d4b40",
+      "quality": {
+        "frames": 215,
+        "pose_coverage": 0.6046511627906976,
+        "sampled_frames_with_direct_pose": 19
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 0.778560206225396,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.7140668034553528,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9999812841415405,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9999611377716064,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9999744892120361,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-fall-04-cam0",
+      "label": "Ngã 04 · góc ngang",
+      "kind": "Fall",
+      "dataset": "URFD",
+      "group": "urfd-horizontal",
+      "sha256": "32a0b175d27110cc192e6c8a844db3365e06422d17827ea7299420b8e034a0de",
+      "quality": {
+        "frames": 96,
+        "pose_coverage": 0.8125,
+        "sampled_frames_with_direct_pose": 27
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 1.163243770040066,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.6787639260292053,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9998373985290527,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9998819828033447,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9999960660934448,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-fall-04-cam1",
+      "label": "Ngã 04 · góc trần",
+      "kind": "Fall",
+      "dataset": "URFD",
+      "group": "urfd-ceiling",
+      "sha256": "b1dc974f37c4253b31725fbf943797449bb409da74706b4ae789fc04bb287b7d",
+      "quality": {
+        "frames": 96,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 1.1199298533953723,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.860274076461792,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.7815327644348145,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9917972087860107,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.998579740524292,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-adl-01-cam0",
+      "label": "Sinh hoạt 01 · góc ngang",
+      "kind": "ADL",
+      "dataset": "URFD",
+      "group": "urfd-horizontal",
+      "sha256": "ae5be740ef0e6764705a0be596f8296130a9e06968262184ad86d168b0934bd5",
+      "quality": {
+        "frames": 150,
+        "pose_coverage": 0.8266666666666667,
+        "sampled_frames_with_direct_pose": 26
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -0.6478922446832225,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.01331170741468668,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.007735637482255697,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.5537367463111877,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.6552437543869019,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-adl-02-cam0",
+      "label": "Sinh hoạt 02 · góc ngang",
+      "kind": "ADL",
+      "dataset": "URFD",
+      "group": "urfd-horizontal",
+      "sha256": "067cd5eb392a9f9d427099d68f63848d5e4d6843f4fb9115684d7e693544e0d4",
+      "quality": {
+        "frames": 180,
+        "pose_coverage": 0.7333333333333333,
+        "sampled_frames_with_direct_pose": 23
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -1.1066756258645005,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.39332345128059387,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.0076591018587350845,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.08893787115812302,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.11472631990909576,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-adl-03-cam0",
+      "label": "Sinh hoạt 03 · góc ngang",
+      "kind": "ADL",
+      "dataset": "URFD",
+      "group": "urfd-horizontal",
+      "sha256": "d23ffede4aeb3037fa6e490cba21088b9df48bce6db5bcd94e1a26f3a5494f3a",
+      "quality": {
+        "frames": 180,
+        "pose_coverage": 0.9444444444444444,
+        "sampled_frames_with_direct_pose": 30
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -1.2033938686322727,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.0031187436543405056,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.0031245872378349304,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.014173619449138641,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.05267549678683281,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "urfd-adl-04-cam0",
+      "label": "Sinh hoạt 04 · góc ngang",
+      "kind": "ADL",
+      "dataset": "URFD",
+      "group": "urfd-horizontal",
+      "sha256": "62fd374cc284b406d9dfbc5669fab752ff7b6ef1ddf7a04395592cffe566aa66",
+      "quality": {
+        "frames": 150,
+        "pose_coverage": 0.9733333333333334,
+        "sampled_frames_with_direct_pose": 31
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -1.0970628954075201,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.9899241328239441,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.4632873237133026,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.5672711133956909,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.3745463788509369,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "state-stand-1",
+      "label": "Ngã từ tư thế đứng 01",
+      "kind": "Fall",
+      "dataset": "State-to-Fall + ADL",
+      "group": "state",
+      "sha256": "416a1a32d57f8505bd735e4d20b9449f3adad9e1f64749348567e4cd3a509d08",
+      "quality": {
+        "frames": 40,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 0.5713572637674846,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.022594686597585678,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9271180033683777,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9999887943267822,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 1.0,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "state-stand-2",
+      "label": "Ngã từ tư thế đứng 02",
+      "kind": "Fall",
+      "dataset": "State-to-Fall + ADL",
+      "group": "state",
+      "sha256": "9ddbd88cb7bfb443ced8c6f64bb1978040601ae8830aa1dc6ee4cc7d9bff53df",
+      "quality": {
+        "frames": 57,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 1.0676695495673876,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.9658327698707581,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9998433589935303,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9999926090240479,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9999949932098389,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "state-sit",
+      "label": "Ngã từ tư thế ngồi",
+      "kind": "Fall",
+      "dataset": "State-to-Fall + ADL",
+      "group": "state",
+      "sha256": "8154b0244b60d2d4600ab1565dc47f036ddd99387a87e5a2b02216f40b596276",
+      "quality": {
+        "frames": 61,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 0.047994604370639404,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.6029916405677795,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.9997424483299255,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9998133778572083,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9998075366020203,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "state-lie",
+      "label": "Ngã từ tư thế nằm",
+      "kind": "Fall",
+      "dataset": "State-to-Fall + ADL",
+      "group": "state",
+      "sha256": "0a86b1660504e16ef187b4b4dfd23b19ae74aa7b572e2ceee0f44ddf5a9382bf",
+      "quality": {
+        "frames": 115,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "Fall",
+          "score": 1.570407176933832,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "Fall",
+          "score": 0.8726450800895691,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "Fall",
+          "score": 0.999970555305481,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "Fall",
+          "score": 0.9991718530654907,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "Fall",
+          "score": 0.9992522597312927,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "state-adl-1",
+      "label": "Sinh hoạt 01",
+      "kind": "ADL",
+      "dataset": "State-to-Fall + ADL",
+      "group": "state",
+      "sha256": "12425f03571b28018ef70a688d9a4672aa91797405918e41c0e7ded58dc5dee3",
+      "quality": {
+        "frames": 43,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -1.6388474139739626,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.03306567296385765,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.0012859189882874489,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.006597633007913828,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.003368200035765767,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "state-adl-2",
+      "label": "Sinh hoạt 02",
+      "kind": "ADL",
+      "dataset": "State-to-Fall + ADL",
+      "group": "state",
+      "sha256": "f6e73345bee8690a88b57ea9b07170b4a803f4c7475f18ad9b8de0e8d6bc2594",
+      "quality": {
+        "frames": 46,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -1.8672260652714596,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.005959580186754465,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.001508501940406859,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.004207330755889416,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.004926291294395924,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "state-adl-3",
+      "label": "Sinh hoạt 03",
+      "kind": "ADL",
+      "dataset": "State-to-Fall + ADL",
+      "group": "state",
+      "sha256": "02df922780f6fe9353ed58415e5b69bea20db19d309dc1113240de46bd866777",
+      "quality": {
+        "frames": 69,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -2.242816000156716,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.0035881942603737116,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.0010721276048570871,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.007460827473551035,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.004497798625379801,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "state-adl-4",
+      "label": "Sinh hoạt 04",
+      "kind": "ADL",
+      "dataset": "State-to-Fall + ADL",
+      "group": "state",
+      "sha256": "4fc5a4581d1fed49c5562d245c9e79c0bee5ca4cbfe33322556954c317b97b08",
+      "quality": {
+        "frames": 111,
+        "pose_coverage": 1.0,
+        "sampled_frames_with_direct_pose": 32
+      },
+      "status": "ok",
+      "results": {
+        "motion_svm": {
+          "model": "motion_svm",
+          "label": "ADL",
+          "score": -0.2887900282321929,
+          "score_type": "margin",
+          "threshold": 0.0
+        },
+        "stgcn": {
+          "model": "stgcn",
+          "label": "ADL",
+          "score": 0.09804517775774002,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "no_crop": {
+          "model": "no_crop",
+          "label": "ADL",
+          "score": 0.006498706992715597,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "a3": {
+          "model": "a3",
+          "label": "ADL",
+          "score": 0.023194752633571625,
+          "score_type": "softmax",
+          "threshold": 0.5
+        },
+        "velocity_central": {
+          "model": "velocity_central",
+          "label": "ADL",
+          "score": 0.01041621994227171,
+          "score_type": "softmax",
+          "threshold": 0.5
+        }
+      }
+    }
+  ],
+  "pose_sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+  "checkpoint_sha256": {
+    "motion_svm": "10651a5a6e47b7d3997cad8df14c81061e997be36894c09f7e2abe9f5f04c3b4",
+    "stgcn": "6957ca2048afd20a0a4449dd1e76dacea0ece78c10af5e1a43591935f419c4a9",
+    "no_crop": "90f8005e89522e5facf2a85c19944a6dac9dc14b46afb26318df2d0c8a1ce426",
+    "a3": "b1b23884250aa0100d0104fd88c786fe9ba25d61ae09b4c8d7b9ac16f8502dcf",
+    "velocity_central": "ab6fc55126bc550e4619b0f9b057081ab19d98c4e3132f274e5e051269c3d638"
+  }
+}

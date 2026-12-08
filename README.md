@@ -1,6 +1,6 @@
 # Hệ thống nhận diện té ngã trong nhà bằng phân tích chuyển động người
 
-Báo cáo cuối kì học phần Thị giác máy tính. Nhóm phân loại **toàn bộ clip một người** thành té ngã hoặc hoạt động sinh hoạt hằng ngày (ADL) từ khung xương MediaPipe. Kho này chứa mã nguồn, dữ liệu pose dẫn xuất, kết quả và năm checkpoint; không chứa ứng dụng hoặc video gốc.
+Báo cáo cuối kì học phần Thị giác máy tính. Nhóm phân loại **toàn bộ clip một người** thành té ngã hoặc hoạt động sinh hoạt hằng ngày (ADL) từ khung xương MediaPipe. Kho này chứa mã nguồn, dữ liệu pose dẫn xuất, kết quả, năm checkpoint và mã demo; không chứa video gốc.
 
 ## Chạy thử mô hình
 
@@ -14,6 +14,13 @@ python -m venv .venv
 ```
 
 Trên Linux/macOS, thay `.\.venv\Scripts\python` bằng `.venv/bin/python`. Lệnh cuối kiểm tra suy luận cả năm checkpoint trên một clip pose có sẵn, không cần tải video, MediaPipe hay huấn luyện lại. Xem [cách đưa video riêng vào bộ suy luận](models/full_clip/README.md#chạy-từ-video) và [hướng dẫn thực nghiệm](research07/README.md).
+
+## Demo video
+
+Xem [hướng dẫn cài và chạy demo trên Windows](demo_app/README.md). Demo dùng năm
+checkpoint có sẵn trong kho. Gói video mẫu tải riêng, không nằm trong lịch sử Git.
+Tab **Đánh giá ngoài** đối chiếu dự đoán trên các clip chọn lọc của CAUCAFall,
+URFD và State-to-Fall + ADL; không thay kết quả Nested LOSO trong báo cáo.
 
 ## Phương pháp và dữ liệu
 
@@ -49,5 +56,6 @@ Bảng 4.3 của báo cáo: trung bình ± độ lệch chuẩn mẫu (%) qua se
 | [`results/`](results/README.md) | Giao thức và dự đoán kiểm tra ngoài dùng để kiểm chứng bảng kết quả |
 | [`scripts/`](scripts/README.md) | Kiểm tra bản nộp và xác minh dữ liệu đầu vào |
 | [`docs/`](docs/README.md) | Phương pháp, phạm vi kết luận và nguồn tham khảo |
+| [`demo_app/`](demo_app/README.md) | Mã demo, danh mục video mẫu và kết quả theo từng clip ngoài |
 
 Xem [điều kiện sử dụng](NOTICE.md). Kết quả đánh giá phân loại toàn clip không đại diện cho hiệu quả cảnh báo camera trực tiếp.

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.log
+.qa/
+model_release/
+samples/*.mp4
+samples/*.jpg

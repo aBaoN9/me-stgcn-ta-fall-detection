@@ -1,0 +1,13 @@
+{
+  "revision": "2ea3acbb74db88a4c2d584b3b5a631f180b490f6",
+  "clips": {
+    "state-stand-1": "data/standing_to_fall/video_20260216_152051.mp4",
+    "state-stand-2": "data/standing_to_fall/video_20260216_152309.mp4",
+    "state-sit": "data/sitting_to_fall/video_20260216_152158.mp4",
+    "state-lie": "data/sleeping_to_fall/video_20260223_152328.mp4",
+    "state-adl-1": "data/adl_no_fall/video_20260216_152523.mp4",
+    "state-adl-2": "data/adl_no_fall/video_20260216_152939.mp4",
+    "state-adl-3": "data/adl_no_fall/video_20260216_154339.mp4",
+    "state-adl-4": "data/adl_no_fall/video_20260223_151533.mp4"
+  }
+}

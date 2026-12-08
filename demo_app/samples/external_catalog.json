@@ -1,0 +1,22 @@
+[
+  {"id":"urfd-fall-01-cam0","label":"Ngã 01 · góc ngang","kind":"Fall","duration":5.333,"dataset":"URFD","group":"urfd-horizontal","source":"URFD · fall-01-cam0"},
+  {"id":"urfd-fall-01-cam1","label":"Ngã 01 · góc trần","kind":"Fall","duration":5.333,"dataset":"URFD","group":"urfd-ceiling","source":"URFD · fall-01-cam1"},
+  {"id":"urfd-fall-02-cam0","label":"Ngã 02 · góc ngang","kind":"Fall","duration":3.667,"dataset":"URFD","group":"urfd-horizontal","source":"URFD · fall-02-cam0"},
+  {"id":"urfd-fall-02-cam1","label":"Ngã 02 · góc trần","kind":"Fall","duration":3.667,"dataset":"URFD","group":"urfd-ceiling","source":"URFD · fall-02-cam1"},
+  {"id":"urfd-fall-03-cam0","label":"Ngã 03 · góc ngang","kind":"Fall","duration":7.167,"dataset":"URFD","group":"urfd-horizontal","source":"URFD · fall-03-cam0"},
+  {"id":"urfd-fall-03-cam1","label":"Ngã 03 · góc trần","kind":"Fall","duration":7.167,"dataset":"URFD","group":"urfd-ceiling","source":"URFD · fall-03-cam1"},
+  {"id":"urfd-fall-04-cam0","label":"Ngã 04 · góc ngang","kind":"Fall","duration":3.2,"dataset":"URFD","group":"urfd-horizontal","source":"URFD · fall-04-cam0"},
+  {"id":"urfd-fall-04-cam1","label":"Ngã 04 · góc trần","kind":"Fall","duration":3.2,"dataset":"URFD","group":"urfd-ceiling","source":"URFD · fall-04-cam1"},
+  {"id":"urfd-adl-01-cam0","label":"Sinh hoạt 01 · góc ngang","kind":"ADL","duration":5,"dataset":"URFD","group":"urfd-horizontal","source":"URFD · adl-01-cam0"},
+  {"id":"urfd-adl-02-cam0","label":"Sinh hoạt 02 · góc ngang","kind":"ADL","duration":6,"dataset":"URFD","group":"urfd-horizontal","source":"URFD · adl-02-cam0"},
+  {"id":"urfd-adl-03-cam0","label":"Sinh hoạt 03 · góc ngang","kind":"ADL","duration":6,"dataset":"URFD","group":"urfd-horizontal","source":"URFD · adl-03-cam0"},
+  {"id":"urfd-adl-04-cam0","label":"Sinh hoạt 04 · góc ngang","kind":"ADL","duration":5,"dataset":"URFD","group":"urfd-horizontal","source":"URFD · adl-04-cam0"},
+  {"id":"state-stand-1","label":"Ngã từ tư thế đứng 01","kind":"Fall","duration":1.6,"dataset":"State-to-Fall + ADL","group":"state","source":"State-to-Fall · 20260216_152051"},
+  {"id":"state-stand-2","label":"Ngã từ tư thế đứng 02","kind":"Fall","duration":2.28,"dataset":"State-to-Fall + ADL","group":"state","source":"State-to-Fall · 20260216_152309"},
+  {"id":"state-sit","label":"Ngã từ tư thế ngồi","kind":"Fall","duration":2.44,"dataset":"State-to-Fall + ADL","group":"state","source":"State-to-Fall · 20260216_152158"},
+  {"id":"state-lie","label":"Ngã từ tư thế nằm","kind":"Fall","duration":4.6,"dataset":"State-to-Fall + ADL","group":"state","source":"State-to-Fall · 20260223_152328"},
+  {"id":"state-adl-1","label":"Sinh hoạt 01","kind":"ADL","duration":1.72,"dataset":"State-to-Fall + ADL","group":"state","source":"State-to-Fall · 20260216_152523"},
+  {"id":"state-adl-2","label":"Sinh hoạt 02","kind":"ADL","duration":1.84,"dataset":"State-to-Fall + ADL","group":"state","source":"State-to-Fall · 20260216_152939"},
+  {"id":"state-adl-3","label":"Sinh hoạt 03","kind":"ADL","duration":2.76,"dataset":"State-to-Fall + ADL","group":"state","source":"State-to-Fall · 20260216_154339"},
+  {"id":"state-adl-4","label":"Sinh hoạt 04","kind":"ADL","duration":4.44,"dataset":"State-to-Fall + ADL","group":"state","source":"State-to-Fall · 20260223_151533"}
+]

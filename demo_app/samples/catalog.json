@@ -1,0 +1,13 @@
+[
+  {"id":"fall","file":"fall.mp4","poster":"fall.jpg","label":"Ngã ngang xuống giường","kind":"Fall","duration":7.4,"source":"GMDCSA-24 v2.1 · S4_FALL_05"},
+  {"id":"adl","file":"adl.mp4","poster":"adl.jpg","label":"Tập thể dục trong phòng","kind":"ADL","duration":8.9,"source":"GMDCSA-24 v2.1 · S3_ADL_06"},
+  {"id":"missing","file":"missing.mp4","poster":"missing.jpg","label":"Cảnh không có người","kind":"insufficient_pose","duration":4,"source":"Mẫu kiểm thử tạo từ vùng nền của clip ADL"},
+  {"id":"cauca-dark-fall","file":"cauca-dark-fall.mp4","poster":"cauca-dark-fall.jpg","label":"Ngã sang trái trong cảnh tối","kind":"Fall","duration":10.1,"source":"CAUCAFall v5 · FallLeftS8.avi","condition":"Thiếu sáng · góc cao","external":true},
+  {"id":"cauca-dark-pickup","file":"cauca-dark-pickup.mp4","poster":"cauca-dark-pickup.jpg","label":"Cúi nhặt đồ trong cảnh tối","kind":"ADL","duration":13.3,"source":"CAUCAFall v5 · PickupobjectS8.avi","condition":"Thiếu sáng · dễ nhầm","external":true},
+  {"id":"cauca-chair-fall","file":"cauca-chair-fall.mp4","poster":"cauca-chair-fall.jpg","label":"Ngã từ tư thế ngồi sau ghế","kind":"Fall","duration":14.4,"source":"CAUCAFall v5 · FallSittingS10.avi","condition":"Ghế che một phần người","external":true},
+  {"id":"cauca-back-fall","file":"cauca-back-fall.mp4","poster":"cauca-back-fall.jpg","label":"Ngã ngửa nhìn từ trên cao","kind":"Fall","duration":5.95,"source":"CAUCAFall v5 · FallBackwardsS2.avi","condition":"Góc camera cao","external":true},
+  {"id":"cauca-dark-forward","file":"cauca-dark-forward.mp4","poster":"cauca-dark-forward.jpg","label":"Ngã về trước trong cảnh tối","kind":"Fall","duration":10.1,"source":"CAUCAFall v5 · FallForwardS6.avi","condition":"Thiếu sáng · góc cao","external":true},
+  {"id":"cauca-pickup","file":"cauca-pickup.mp4","poster":"cauca-pickup.jpg","label":"Cúi sâu nhặt đồ cạnh bàn","kind":"ADL","duration":9.3,"source":"CAUCAFall v5 · PickupobjectS3.avi","condition":"Cúi thấp · góc cao","external":true},
+  {"id":"cauca-kneel","file":"cauca-kneel.mp4","poster":"cauca-kneel.jpg","label":"Hạ người xuống quỳ","kind":"ADL","duration":10.4,"source":"CAUCAFall v5 · KneelS5.avi","condition":"Hạ thấp tâm hông","external":true},
+  {"id":"cauca-hop","file":"cauca-hop.mp4","poster":"cauca-hop.jpg","label":"Nhảy trong phòng","kind":"ADL","duration":8.55,"source":"CAUCAFall v5 · HopS2.avi","condition":"Chuyển động nhanh","external":true}
+]
