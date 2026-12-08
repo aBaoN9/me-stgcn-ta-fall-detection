@@ -19,11 +19,10 @@ data/*
 *.mov
 *.webm
 *.pt
-!models/deployment/*.pt
+!models/full_clip/*.pt
 *.onnx
-!models/deployment/*.onnx
+*.task
 *.npz
-!results/component_ablation/attention/*.npz
 !data/gmdcsa24/
 data/gmdcsa24/*
 !data/gmdcsa24/gmdcsa24_pose_32.npz

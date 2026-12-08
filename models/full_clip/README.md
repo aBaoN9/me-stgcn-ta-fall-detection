@@ -25,6 +25,15 @@ result = classify(model, pose, detected, duration_seconds)
 
 `pose` là mảng hữu hạn `(32, 33, 4)`, theo thứ tự x, y, z, visibility của MediaPipe, sau khi điền pose thiếu và lấy mẫu đều toàn clip. `detected` là mặt nạ `(32,)` **trước khi điền**, ở các vị trí lấy mẫu. `duration_seconds` là số khung chia FPS danh định. Bộ tải tạo đúng 49 thống kê hoặc 3/8 kênh tùy cấu hình, gồm sai phân riêng cho `velocity_central`. Kết quả gồm `label`, `score`, `score_type` và `threshold`. Hai loại score không cùng thang; điểm softmax cũng chưa hiệu chuẩn.
 
-## Ứng dụng minh họa
+## Chạy từ video
 
-Đây là bộ bàn giao đầu vào cho phần app, chưa giao giao diện, nền tảng hay tính năng camera. Module không giải mã video, không theo dõi nhiều người và không định nghĩa điều kiện từ chối khi thiếu pose. App sau cần xử lý rõ những trường hợp này; không dùng video đánh giá toàn clip để tuyên bố hiệu quả cảnh báo trực tiếp.
+Đây là công cụ dòng lệnh, không cần ứng dụng. Dùng `.venv` đã cài requirements gốc và chạy tại thư mục repo:
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements-video.txt
+New-Item -ItemType Directory -Force .runtime | Out-Null
+Invoke-WebRequest -Uri "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task" -OutFile ".runtime/pose_landmarker_full.task"
+.\.venv\Scripts\python -m models.full_clip.video "duong-dan-den-clip.mp4" --pose-model .runtime/pose_landmarker_full.task --model all
+```
+
+Trình chạy kiểm SHA-256 của asset, trích pose một người, điền thiếu và lấy mẫu trước khi gọi cùng bộ suy luận. Mặc định từ chối khi pose trực tiếp dưới 50% khung hoặc dưới 16/32 mốc lấy mẫu. Đây là quy tắc của khảo sát URFD, chưa được xác nhận là ngưỡng tối ưu. `--urfd-rgb` chỉ dùng cho video ghép chiều sâu ở trái và RGB ở phải của URFD, không dùng cho video thường. Không gửi clip lên máy chủ; không theo dõi định danh nhiều người hoặc sinh điểm ngã theo từng khung.

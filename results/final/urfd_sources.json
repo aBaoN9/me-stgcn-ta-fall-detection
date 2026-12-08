@@ -1,0 +1,67 @@
+{
+  "sources": {
+    "adl-01-cam0": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/adl-01-cam0.mp4",
+      "sha256": "b7b0220c8081a9a8b284174f55b7ca56e5bf9a525af1bfda0ae29c73d06016f8"
+    },
+    "adl-02-cam0": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/adl-02-cam0.mp4",
+      "sha256": "46d63331b14aeafc0d9cb9ddac1f44f6040a801cad7ba6eba6b930f8a3a5994a"
+    },
+    "adl-03-cam0": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/adl-03-cam0.mp4",
+      "sha256": "44ec54c8ee227eaa4998fc5356bf8fd51a7d67d205ec44e3bfc3b4754fb3a3fa"
+    },
+    "adl-04-cam0": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/adl-04-cam0.mp4",
+      "sha256": "2694f06b1277d9de412c3f4d57bcef03f5396866dbfdd17fcc91718083bb8ac0"
+    },
+    "fall-01-cam0": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-01-cam0.mp4",
+      "sha256": "5fcb77e5b5a35d73ab8cda856ea58bd9e6acd7552e16fc6d22a623556bee76bc"
+    },
+    "fall-01-cam1": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-01-cam1.mp4",
+      "sha256": "eb7184265b66c95f2998eb526ece3c83667bfc747bcef805af8e0621c7913849"
+    },
+    "fall-02-cam0": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-02-cam0.mp4",
+      "sha256": "4135a85724b5be8a248427cf49d4f28950cc1d2201434cf99f776fb4bbfd77b7"
+    },
+    "fall-02-cam1": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-02-cam1.mp4",
+      "sha256": "aaba2c0b7e540c404f0d2da545df342be52de08966d9a7bd136417270b5ef8aa"
+    },
+    "fall-03-cam0": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-03-cam0.mp4",
+      "sha256": "6496581c9408ad87e7bbd75317e7112cb01b66755310990effa68a4badad2aff"
+    },
+    "fall-03-cam1": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-03-cam1.mp4",
+      "sha256": "c033783409b0ca60ac686352e45b4d7fa1467a2402662b19a0e13c55c20e6a65"
+    },
+    "fall-04-cam0": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-04-cam0.mp4",
+      "sha256": "3cee6b1d27192184b299cce8fe289f013b1d69b89ba7bc92c025da849b10cece"
+    },
+    "fall-04-cam1": {
+      "url": "https://fenix.ur.edu.pl/~mkepski/ds/data/fall-04-cam1.mp4",
+      "sha256": "ed29339120f253ec2031345187d1d8eded3d6a959242e3d0d6cc1b53b90cc905"
+    }
+  },
+  "mediapipe": "1.0.1",
+  "pose_sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+  "num_poses": 1,
+  "thresholds_pose": [
+    0.35,
+    0.35,
+    0.35
+  ],
+  "scenarios": {
+    "toi_20": "RGB * 0.20",
+    "toi_07": "RGB * 0.07",
+    "che_duoi": "replace bottom 42% of the image with gray",
+    "khung_rong": "side-by-side at original pane size; alternate target side by clip ID"
+  },
+  "source_crop": "URFD MP4: right RGB half only; discard the left depth image"
+}

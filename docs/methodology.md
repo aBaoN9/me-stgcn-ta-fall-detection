@@ -1,27 +1,15 @@
-# Phương pháp, phạm vi và bằng chứng
+# Phương pháp
 
-## Chuỗi xử lý
+MediaPipe trích 33 mốc trên một pose. Nhóm lưu mặt nạ phát hiện trực tiếp; nội suy vị trí tại đoạn thiếu nằm giữa hai mốc, dùng pose gần nhất ở biên, sau đó lấy 32 mốc đều trên toàn clip. Tâm hông `H = (P23 + P24)/2` và trung điểm vai `S = (P11 + P12)/2` lấy từ tọa độ 2D. Tọa độ khớp tương đối là `(P - H)/s`, trong đó `s` là trung vị độ dài `S - H` hợp lệ trên chuỗi. Dịch chuyển hông là `H(t) - H(0)`; góc thân chuẩn hóa dùng `atan2(Rx, -Ry)/π` với `R = S - H`. Xem [mã trích đặc trưng](../training/component_ablation/features.py).
 
-Video RGB → MediaPipe Pose Full (VIDEO, một người) → đọc liên tục mọi frame → nội suy tọa độ thiếu → lấy đều 32 mốc → 33 khớp → đặc trưng 8 kênh → bốn block ST-GCN → temporal attention → logits hai lớp và điểm Fall. Đây là một luồng skeleton, không phải CNN–LSTM hoặc Transformer.
+- Motion-SVM dùng 49 thống kê từ bảy tín hiệu, với SVM nhân RBF và ngưỡng điểm quyết định `0`.
+- Vanilla ST-GCN dùng tọa độ tương đối x/y và visibility, tổng hợp trung bình thời gian.
+- ME-STGCN-TA thêm vận tốc x/y, góc thân và dịch chuyển hông x/y, tổng hợp bằng chú ý thời gian. Hai biến thể thêm cắt đoạn khi huấn luyện hoặc cắt đoạn kết hợp sai phân trung tâm. Không cắt thời gian hay vùng người khi suy luận. Các mạng dùng ngưỡng Softmax lớp ngã `0.5`; điểm chưa hiệu chuẩn.
 
-Các kênh gồm x/y tương đối tâm hông, visibility, vận tốc x/y của từng khớp tương đối, góc thân và dịch chuyển hông x/y. Vận tốc chia thời gian tương ứng, không phải m/s. Không có kênh gia tốc trong model đang triển khai. Khớp dùng graph MediaPipe 33 node; adjacency và edge importance mô tả quan hệ khớp.
+## Đánh giá theo người
 
-## Phân biệt 06 và 07
+Với Nested LOSO, bốn lượt ngoài lần lượt giữ một nhóm chủ thể làm test. Trong phần còn lại, ba lượt xác thực theo chủ thể chọn thiết lập trước khi huấn luyện lại và dự đoán trên nhóm giữ ngoài. Cho mỗi seed, ghép nhãn/dự đoán kiểm tra ngoài của 160 clip để tính Accuracy, BA, độ nhạy và F1 ngã. ROC-AUC được tính riêng theo nhóm giữ ngoài, rồi lấy trung bình đều theo nhóm. Đọc [giao thức và bằng chứng](../results/final/README.md).
 
-- **06:** sửa đọc góc thân ở global feature index 9, nested leave-one-subject-out. Mỗi outer giữ một người; inner chọn epoch/ngưỡng trên những người còn lại. Checkpoint final train trên toàn bộ 160 video dùng cho web, ngưỡng 0,425. Điểm OOF là từ model theo fold, không phải test độc lập của checkpoint final.
-- **07:** giữ bốn block và graph 33 khớp; sửa visibility ở mốc mất pose và augmentation trước khi tính motion. So sánh A0/A1/A2/A3 cùng recipe; A3_cost_225 là thay đổi hàm mất mát riêng. Ba seed, bốn outer và ba inner. Mỗi model dùng lại cùng score cho fixed/balanced/sensitivity; ngưỡng lựa chọn chỉ từ inner.
-- Bộ pose 32 mốc đã nội suy từ 01; v2 không khôi phục được đầy đủ các khoảng mất pose gốc. 156 mốc trong 36 video bị ảnh hưởng. Không bỏ video khó để tăng metric.
+Kiến trúc là triển khai của nhóm dựa trên nguyên lý ST-GCN (Yan, Xiong và Lin, AAAI 2018; DOI `10.1609/aaai.v32i1.12328`). Mốc tư thế theo [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker). SVM nhân theo Cortes và Vapnik (1995; DOI `10.1007/BF00994018`); lựa chọn nhóm tín hiệu và cách ghép chúng là thiết kế của nhóm. Sai phân trung tâm dùng hai mốc lân cận và sai phân một phía ở hai đầu; xem Fornberg (1988; DOI `10.1090/S0025-5718-1988-0935077-0`). ROC-AUC theo Fawcett (2006; DOI `10.1016/j.patrec.2005.10.010`).
 
-## Web và cửa sổ thời gian
-
-**Phạm vi lịch sử:** phần này mô tả thử nghiệm PoseLab cũ; mã app đã gỡ ngày 21/11/2026, không có backend/demo hiện hành. Demo mới để sau, không coi mô tả bên dưới là tính năng đang triển khai.
-
-Toàn clip là bài toán model đã được xây dựng. Cửa sổ gần nhất 3 giây, bước 0,5 giây và hai lần xác nhận là **thử nghiệm** thay đổi đầu vào. Backend không dùng frame tương lai cho một cửa sổ đã kết thúc, nhưng đây là xử lý file, không phải webcam đã kiểm định. Khởi đầu cần tích lũy đủ cửa sổ; mốc ngã sớm có thể nằm trong warmup.
-
-Không đủ pose → không kết luận, không tự gán ADL. Mốc ngã do người dùng nhập không phải mốc tự phát hiện. Không coi thời gian từ mốc ngã đến mốc cửa sổ báo động là toàn bộ latency xử lý trên máy. Đồ thị vận tốc/góc/hông mô tả đầu vào; attention mô tả trọng số thời gian của mạng, **không chứng minh nhân quả**.
-
-## Hạn chế quan trọng
-
-Chỉ 160 video của bốn người; clip có thể tương quan trong cùng người/bối cảnh. Ba seed không tăng số video độc lập. Các outer-test cũ đã được xem để phát triển, nên không gọi toàn bộ quá trình là test chưa từng sử dụng. Sáu clip URFD đã xem là development, mốc do AI ước lượng chưa có duyệt độc lập. Pose rate cao không đảm bảo từng khớp đúng.
-
-Không hứa 95% accuracy, không chọn seed tốt nhất bằng outer-test, không coi điểm Fall là xác suất đã hiệu chuẩn. Chưa kiểm định đa người, người ngoài khung, đối tượng cao tuổi, môi trường thực tế, webcam hoặc khả năng dùng trong cấp cứu. Tài liệu hiện tại lưu cả lỗi; repo không tự nâng cấp model theo kết quả đẹp nhất.
+Các kết quả không xác nhận khả năng theo dõi nhiều người, độ trễ hay hiệu quả cảnh báo trên luồng camera liên tục.
