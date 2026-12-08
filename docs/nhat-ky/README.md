@@ -6,6 +6,7 @@
 
 | Tài liệu | Nội dung |
 |---|---|
+| [Nhật ký tháng 12/2026](2026-12.md) | Bảng chính 5 seed CPU, nguồn kết quả và kiểm tra 5 checkpoint |
 | [Nhật ký tháng 11/2026](2026-11.md) | Phân công/quyền tự chủ, input, các lần nghiệm thu benchmark, gỡ PoseLab, FallScope và tổ chức lại README |
 | [Bản lưu README main tại ba1b24b](README-main-ba1b24b.md) | Toàn bộ README trước lần tái cấu trúc: các khối cập nhật cũ, bảng lịch sử, số đo latency từng lượt và hướng dẫn trước đó |
 | [Quyết định nhóm](../discussions/answers.md) | Nội dung quyết định có ID và phạm vi cấp quyền; nhật ký chỉ dẫn lại, không tự sửa quyền |

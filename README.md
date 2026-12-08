@@ -1,18 +1,36 @@
 # ME-STGCN-TA — Phát hiện té ngã từ khung xương
 
-Dự án nghiên cứu phân loại **Fall/ADL** từ video một người, kết hợp MediaPipe Pose, đặc trưng chuyển động và mạng không gian–thời gian. Repo có mã tái lập, checkpoint, bằng chứng đánh giá và **FallScope**, prototype Streamlit để xem video cùng tín hiệu mô hình.
+Dự án nghiên cứu phân loại video một người thành **té ngã (Fall)** hoặc **hoạt động hằng ngày (ADL)**. Hệ thống dùng MediaPipe Pose để trích xuất khung xương, sau đó phân tích tư thế và chuyển động theo thời gian.
 
-README mô tả **hiện trạng được tích hợp trên main**, không phải nhật ký theo ngày. Các bản cập nhật trước, quyết định và số đo cũ nằm trong [nhật ký](docs/nhat-ky/README.md); không dùng số liệu lịch sử thay cho bảng hiện hành.
+[Kết quả chính](#kết-quả-chính) · [Dữ liệu](data/README.md) · [Phương pháp](#phương-pháp-và-dữ-liệu) · [Benchmark bổ sung](#benchmark-backbone-bổ-sung) · [Bài báo cùng dataset](docs/research/gmdcsa24-literature.md) · [Chạy demo](#chạy-fallscope) · [Nhật ký](docs/nhat-ky/README.md)
 
-[Chạy demo](#chạy-fallscope) · [Kết quả hiện hành](#kết-quả-benchmark-hiện-hành) · [Dữ liệu](data/README.md) · [Phương pháp](docs/methodology.md) · [Báo cáo Word](docs/bao-cao.docx) · [Nhật ký](docs/nhat-ky/README.md)
+## Kết quả chính
 
-## Hiện trạng
+**GMDCSA-24 v2.1:** 160 clip (79 Fall, 81 ADL theo manifest), 4 người. Đánh giá phân loại **cả clip** trên CPU với Nested LOSO: mỗi lượt giữ riêng một người để test, chọn epoch hoặc siêu tham số chỉ trong dữ liệu của những người còn lại. Điểm là trung bình ± độ lệch chuẩn mẫu (%) qua 5 seed: `42`, `142`, `242`, `342`, `442`.
 
-- **Nghiệm thu benchmark:** bốn đối chứng mới của Tùng đã được duyệt cho nghiên cứu. FallScope vẫn dùng năm mô hình đã tích hợp, với A3 là mặc định.
-- **FallScope chạy local:** upload/phát video, skeleton, chuyển model, biểu đồ đồng bộ, tóm tắt/xuất báo cáo, tiến độ/hủy và lịch sử chỉ lưu khi người dùng chọn. Chưa triển khai công khai.
-- **Hai baseline:** Motion-SVM và ST-GCN ba kênh có notebook lịch sử, nhưng chưa có checkpoint đã kiểm chứng cho demo; xuất hiện đầu danh sách và chưa cho suy luận.
-- **Tuning A3 là track riêng:** runner/Kaggle trên `giabao` và bộ lưu local PARTIAL chưa được tích hợp/nghiệm thu trên main; thiếu weights/raw OOF nên không dùng để suy luận hoặc thay kết quả đã nhận.
-- **Deployment được giữ nguyên:** demo dùng checkpoint nghiên cứu, không thay model/threshold trong `models/deployment/`. PoseLab đã gỡ; không khôi phục app cũ hoặc giao lại WEB-01/WEB-02.
+| Vai trò | Cấu hình | Accuracy | Balanced Accuracy | Recall Fall | F1 Fall |
+|---|---|---:|---:|---:|---:|
+| Baseline 1 | Motion-SVM (RBF, thống kê chuyển động) | 85,00 ± 0,00 | 85,04 ± 0,00 | 88,61 ± 0,00 | 85,37 ± 0,00 |
+| Baseline 2 | Vanilla ST-GCN (3 kênh) | 84,38 ± 1,59 | 84,41 ± 1,64 | 87,59 ± 5,69 | 84,63 ± 2,20 |
+| Đề xuất | ME-STGCN-TA A3 `no_crop` | 87,13 ± 2,48 | 87,19 ± 2,47 | 92,15 ± 3,28 | 87,62 ± 2,25 |
+| Cải tiến 1 | A3 gốc: có crop theo thời gian | 89,50 ± 1,90 | 89,55 ± 1,90 | 93,42 ± 2,74 | 89,78 ± 1,87 |
+| Cải tiến 2 | A3 có crop + `velocity_central` | **91,00 ± 0,95** | **91,04 ± 0,94** | **93,92 ± 2,26** | **91,16 ± 0,87** |
+
+`no_crop` tắt cắt đoạn theo thời gian khi **huấn luyện**, không phải bỏ cắt vùng người trong ảnh. Cải tiến 1 dùng lại crop theo thời gian của A3 gốc. Cải tiến 2 giữ crop và đổi cách tính vận tốc khớp từ sai phân lùi sang sai phân trung tâm. Cả ba cấu hình giữ cùng kiến trúc A3.
+
+`velocity_central` cao hơn A3 có crop **1,49 điểm phần trăm Balanced Accuracy**, và cao hơn ở **4/5 seed** trong lượt CPU mở rộng. Biến thể này được chọn từ một lượt khảo sát trên dữ liệu đã xem, chưa được xác nhận trên tập độc lập. Năm seed dùng lại cùng 160 clip; Motion-SVM cho cùng kết quả vì cấu hình này tất định với các split cố định.
+
+### Checkpoint
+
+| Cấu hình | File đã lưu trên máy của nhóm |
+|---|---|
+| Motion-SVM | `motion_svm.joblib` |
+| Vanilla ST-GCN | `stgcn.pt` |
+| A3 `no_crop` | `no_crop.pt` |
+| A3 có crop | `a3.pt` |
+| A3 + `velocity_central` (CPU) | `velocity_central.pt` |
+
+Đã kiểm SHA-256 và nạp lại cả 5 file trên CPU. Đây là các bản train lại trên **toàn bộ 160 clip**, không phải checkpoint từng fold dùng để tính bảng điểm. Các file này chưa được đưa vào GitHub hay FallScope trong lần cập nhật tài liệu này; khi dùng `velocity_central` cần khớp cả bước tính vận tốc, không chỉ thay file `.pt`. [Xem nguồn kết quả và phạm vi kiểm tra](docs/nhat-ky/2026-12.md).
 
 ## Phương pháp và dữ liệu
 
@@ -21,15 +39,17 @@ README mô tả **hiện trạng được tích hợp trên main**, không phả
 Video → MediaPipe Pose → mask/chuẩn hóa tư thế → 32 mốc thời gian, 33 khớp → đặc trưng v2 tám kênh → backbone → phân loại Fall/ADL. ME-STGCN-TA dùng các khối ST-GCN và chú ý thời gian; các backbone đối chứng dùng cùng dữ liệu và giao thức so sánh.
 
 - **GMDCSA-24:** 160 clip, bốn subject, 79 Fall và 81 ADL. [Bốn input chuẩn và manifest](data/README.md) đã có trong repo; không cần video gốc để replay benchmark.
-- **Nested LOSO:** bốn outer folds theo subject; chọn epoch/cấu hình/ngưỡng qua inner validation, không chọn bằng outer-test. Ba seed cố định: 42, 142, 242.
-- **Bảng chính dùng ngưỡng 0,5 (`fixed`)**; báo cáo trung bình ± độ lệch chuẩn mẫu qua ba seed trên cùng 160 clip. Không gọi các lần lặp là 480 video độc lập.
+- **Nested LOSO:** bốn lượt giữ người riêng để test. Các lượt chia theo người bên trong tập train dùng để chọn epoch cho mạng hoặc siêu tham số cho SVM. Ngưỡng phân loại cố định là 0,5 cho mạng và margin 0 cho SVM.
 - Mốc A3 nghiên cứu là `A3_motion_attention` của notebook 07, không đồng nhất với model triển khai từ notebook 06 hoặc biến thể cost-sensitive.
 
 Chi tiết: [giao thức](docs/research-protocol.md), [kiểm chứng thành phần](docs/component-ablation.md), [kiểm chứng thời gian](docs/timing-ablation.md), [nguồn và điều kiện sử dụng](NOTICE.md).
 
-## Kết quả benchmark hiện hành
+## Benchmark backbone bổ sung
 
-Kết quả trên 160 clip GMDCSA-24, Nested LOSO theo bốn người, ngưỡng 0,5. Các số là trung bình ± độ lệch chuẩn mẫu (%) qua ba seed 42/142/242.
+Đây là các đợt nghiên cứu riêng trên cùng 160 clip, Nested LOSO theo bốn người, ngưỡng 0,5, trung bình ± độ lệch chuẩn mẫu (%) qua **3 seed** `42`, `142`, `242`. Số **89,38%** của A3 ở bảng này thuộc đợt benchmark trước, không phải **89,50%** của A3 có crop trong bảng CPU 5 seed. So sánh backbone với A3 chạy cùng đợt, không xếp chung hai bảng.
+
+<details>
+<summary>Xem bảng benchmark 3 seed</summary>
 
 | Mô hình | Trạng thái | Accuracy | Sensitivity | Specificity | F1 Fall |
 |---|---|---:|---:|---:|---:|
@@ -43,11 +63,15 @@ Kết quả trên 160 clip GMDCSA-24, Nested LOSO theo bốn người, ngưỡng
 | Hyper-GCN | Đã nghiệm thu | 87,29 ± 1,57 | 88,61 ± 5,06 | 86,01 ± 3,97 | 87,29 ± 1,86 |
 | ProtoGCN | Đã nghiệm thu | 86,88 ± 2,72 | 90,72 ± 5,27 | 83,13 ± 0,71 | 87,17 ± 2,99 |
 
-**Mốc so sánh:** Bốn dòng cuối là kết quả chọn lọc từ PR #6. Tùng huấn luyện lại A3 cùng lượt với bốn mô hình này (**88,96% Accuracy**); dùng mốc đó để so trực tiếp, không dùng 89,38% ở dòng A3 của đợt trước. Bốn đối chứng được nghiệm thu cho nghiên cứu, không đưa vào FallScope.
+**Mốc so sánh:** Bốn dòng cuối là kết quả chọn lọc từ PR #6. A3 chạy lại cùng đợt đạt **88,96% Accuracy**; dùng mốc đó khi so bốn cấu hình này. Các đối chứng này dùng cho nghiên cứu, không đưa vào FallScope.
 
-**Nguồn:** [Benchmark trước](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/README.md) · [Độ trễ forward GPU](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/comparison/comparison_latency.csv) · [Benchmark đầy đủ của Tùng](https://github.com/aBaoN9/me-stgcn-ta-fall-detection/tree/fa3c9d6fe92c262490f0f05492d3039a6f2623d2/results/modern_benchmark_tung/tung-modern-20261127).
+**Nguồn:** [Benchmark trước](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/README.md) · [Độ trễ forward GPU](results/backbone_benchmark/tung-skate-rtx3050-20261122-205954/comparison/comparison_latency.csv) · [Kết quả đầy đủ PR #6](https://github.com/aBaoN9/me-stgcn-ta-fall-detection/tree/fa3c9d6fe92c262490f0f05492d3039a6f2623d2/results/modern_benchmark_tung/tung-modern-20261127).
+
+</details>
 
 ## Chạy FallScope
+
+Phần này mô tả **demo hiện có**, không phản ánh danh sách checkpoint 5 seed ở trên. FallScope vẫn chạy local; model và ngưỡng triển khai không đổi.
 
 Dùng **Python 3.11**, môi trường riêng và PyTorch CPU phù hợp; không cài đè CUDA/PyTorch hệ thống để chạy demo. Chi tiết cài đặt, xác minh asset và giới hạn ở [README FallScope](demo_streamlit/README.md).
 
@@ -119,6 +143,6 @@ scripts/                     Kiểm repo, kiểm/tải input và tạo biểu đ
 
 ## Giới hạn và cách cập nhật
 
-Chỉ bốn subject và các outer folds đã được xem trong phát triển; ba seed không chứng minh ý nghĩa thống kê hoặc khả năng tổng quát. Chưa có tập xác nhận độc lập, chưa kiểm chứng như thiết bị y tế/hệ thống cấp cứu. Demo dùng cửa sổ video khác protocol clip đã benchmark; không dùng để cam kết phát hiện ngã an toàn ngoài thực tế.
+Chỉ có bốn người và các outer fold đã được xem trong quá trình phát triển; lặp seed đo độ ổn định khi chạy lại, không chứng minh khả năng tổng quát. Chưa có tập xác nhận độc lập, chưa kiểm chứng như thiết bị y tế hoặc hệ thống cấp cứu. Demo dự đoán theo cửa sổ video, khác với đánh giá phân loại cả clip. [Kết quả trong các bài báo cùng bộ dữ liệu](docs/research/gmdcsa24-literature.md) chỉ dùng tham khảo vì khác giao thức.
 
 Khi có kết quả đã kiểm chứng, **thay nội dung hiện trạng/bảng so sánh tương ứng trong README**, không chèn thêm khối “Cập nhật ngày…” lên đầu. Ghi phần thay đổi, trạng thái cũ, commit/PR/run, bằng chứng và giới hạn vào [nhật ký](docs/nhat-ky/README.md). Không xóa/ghi đè checkpoint hoặc kết quả gốc khi dọn tài liệu; không đưa log/weights chưa được nghiệm thu thành kết quả mới nhất.
