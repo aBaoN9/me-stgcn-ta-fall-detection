@@ -1,7 +1,7 @@
-import { BarChart3, Clapperboard, Crosshair, Film, History, Layers3, LoaderCircle, Play, ScanLine, Upload, Video } from 'lucide-react';
+import { BarChart3, Clapperboard, Film, History, Layers3, LoaderCircle, Play, ScanLine, Upload, Video } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { format, joints, labels, loadHistory, models, modelTitle, sampleSource, saveHistory, type Analysis, type Entry, type Model, type Sample, type Selection, type Source } from './data';
+import { format, labels, loadHistory, models, modelTitle, sampleSource, saveHistory, type Analysis, type Entry, type Model, type Sample, type Selection, type Source } from './data';
 import { HistoryPanel, Modal, Results, Samples } from './panels';
 import { createClock, Player } from './player';
 import { Charts, Formulas } from './trace';
@@ -155,19 +155,16 @@ function App() {
           <section className="panel video-panel" aria-label="Video đầu vào">
             <header className="panel-heading"><span><Video size={18} /><h2>Video đầu vào</h2></span>
               <small>{source?.sample ? 'Clip mẫu' : source ? 'Video tải lên' : 'Chưa chọn clip'}</small></header>
-            <Player key={player} source={source} report={report} selected={joint} showPose={showPose} video={video} clock={clock}
+            <Player key={player} source={source} report={report} showPose={showPose} video={video} clock={clock}
               onError={() => setMediaError(true)} autoplay={autoplay} />
             <div className="video-info"><div className="file-name"><strong>{source?.name || '—'}</strong>
               {source?.sample && <small>{source.sample.source} · {format(source.sample.duration, 1)} s
                 {source.sample.external && ` · Nhãn gốc: ${labels[source.sample.kind]}`}</small>}</div>
               <label className="switch-label"><input type="checkbox" checked={showPose} onChange={event => setShowPose(event.target.checked)} />
                 <span className="switch" /> Khung xương</label>
-              <label className="joint-select"><Crosshair size={16} /><select aria-label="Mốc cơ thể" value={joint} onChange={event => setJoint(Number(event.target.value))}>
-                {joints.map((name, i) => <option key={name} value={i}>{i} · {name}</option>)}
-              </select></label>
             </div>
           </section>
-          <div className="chart-column"><Charts report={report} joint={joint} selection={selection} clock={clock} seek={seek} /></div>
+          <div className="chart-column"><Charts report={report} joint={joint} onJointChange={setJoint} selection={selection} clock={clock} seek={seek} /></div>
           </div>
           <aside className="detail-rail">
             <Results report={report} busy={busy} selection={selection} />

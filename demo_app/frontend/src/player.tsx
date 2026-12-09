@@ -1,6 +1,6 @@
 import { Maximize, Minus, Pause, Play, Plus, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { mediaTime, nearest, poseLabels, type Analysis, type PoseKind, type Source } from './data';
+import { mediaTime, nearest, type Analysis, type Source } from './data';
 
 export type Clock = ReturnType<typeof createClock>;
 export function createClock() {
@@ -17,8 +17,8 @@ export function createClock() {
   };
 }
 
-export function Player({ source, report, selected, showPose, video, clock, onError, autoplay }: {
-  source: Source | null; report: Analysis | null; selected: number; showPose: boolean;
+export function Player({ source, report, showPose, video, clock, onError, autoplay }: {
+  source: Source | null; report: Analysis | null; showPose: boolean;
   video: RefObject<HTMLVideoElement | null>; clock: Clock; onError: () => void; autoplay: boolean;
 }) {
   const screen = useRef<HTMLDivElement>(null);
@@ -29,7 +29,6 @@ export function Player({ source, report, selected, showPose, video, clock, onErr
   const [muted, setMuted] = useState(autoplay);
   const [speed, setSpeed] = useState(1);
   const [duration, setDuration] = useState(0);
-  const [kind, setKind] = useState<PoseKind>('missing');
   const [mediaError, setMediaError] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
   const [ready, setReady] = useState(false);
@@ -90,8 +89,6 @@ export function Player({ source, report, selected, showPose, video, clock, onErr
       const key = `${frame ? frame.t : '-'}:${width}:${height}:${media.videoWidth}`;
       if (!force && key === previous) return;
       previous = key;
-      const state = frame ? frame.kind : 'missing';
-      setKind(old => old === state ? old : state);
       if (layer.width !== Math.round(width * dpr) || layer.height !== Math.round(height * dpr)) {
         layer.width = Math.round(width * dpr);
         layer.height = Math.round(height * dpr);
@@ -105,37 +102,29 @@ export function Player({ source, report, selected, showPose, video, clock, onErr
       ctx.lineJoin = ctx.lineCap = 'round';
       ctx.beginPath();
       for (const [a, b] of report.edges) { ctx.moveTo(points[a][0], points[a][1]); ctx.lineTo(points[b][0], points[b][1]); }
-      ctx.setLineDash(state === 'interpolated' ? [5, 4] : []);
+      ctx.setLineDash(frame.kind === 'interpolated' ? [5, 4] : []);
       ctx.lineWidth = 4;
       ctx.strokeStyle = '#111b26a8';
       ctx.stroke();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = state === 'direct' ? '#5ce6ae' : '#98caff';
+      ctx.strokeStyle = frame.kind === 'direct' ? '#5ce6ae' : '#98caff';
       ctx.stroke();
       ctx.setLineDash([]);
-      points.forEach(([x, y], index) => {
-        const bony = [11, 12, 23, 24].includes(index);
+      ctx.fillStyle = frame.kind === 'direct' ? '#88ffd1' : '#98caff';
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#132541';
+      for (const [x, y] of points) {
         ctx.beginPath();
-        ctx.arc(x, y, index === selected ? 5.5 : bony ? 3.5 : 2, 0, Math.PI * 2);
-        ctx.fillStyle = index === selected ? '#ffcb52' : bony ? '#eafff5' : '#88ffd1';
+        ctx.arc(x, y, 2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = '#132541';
         ctx.stroke();
-        if (index === selected || bony) {
-          ctx.font = 'bold 10px sans-serif';
-          ctx.lineWidth = 3;
-          ctx.strokeText(String(index), x + 7, y - 5);
-          ctx.fillStyle = '#fff';
-          ctx.fillText(String(index), x + 7, y - 5);
-        }
-      });
+      }
     };
     const resize = new ResizeObserver(() => draw(clock.get(), true));
     resize.observe(layer);
     const undo = clock.subscribe(time => draw(time));
     return () => { resize.disconnect(); undo(); };
-  }, [source, report, showPose, selected, clock, video]);
+  }, [source, report, showPose, clock, video]);
 
   function seek(time: number) {
     const media = video.current;
@@ -163,7 +152,6 @@ export function Player({ source, report, selected, showPose, video, clock, onErr
         <canvas aria-hidden="true" ref={canvas} />
       </> : <div className="video-empty"><Play size={34} strokeWidth={1.4} /><strong>Chưa chọn video</strong></div>}
       {mediaError && <div className="video-empty error-overlay">Trình duyệt không phát được tệp. Hãy dùng MP4 (H.264).</div>}
-      {report && showPose && <span className={`pose-tag ${kind}`}><i />{poseLabels[kind]}</span>}
     </div>
     <div className="video-controls">
       <button type="button" className="icon" title={playing ? 'Tạm dừng' : 'Phát video'} aria-label={playing ? 'Tạm dừng' : 'Phát video'}

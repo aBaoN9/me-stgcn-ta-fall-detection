@@ -1,5 +1,5 @@
 import { scaleLinear } from 'd3-scale';
-import { Activity, ChevronDown, FunctionSquare } from 'lucide-react';
+import { Activity, ChevronDown, Crosshair, FunctionSquare } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { format, joints, nearest, poseLabels, type Analysis, type Point, type Selection, type XY } from './data';
 import type { Clock } from './player';
@@ -94,9 +94,11 @@ function Plot({ title, unit, series, points, duration, clock, seek }: {
   </figure>;
 }
 
-export function Charts({ report, joint, selection, clock, seek }: {
-  report: Analysis | null; joint: number; selection: Selection; clock: Clock; seek: (time: number) => void;
+export function Charts({ report, joint, onJointChange, selection, clock, seek }: {
+  report: Analysis | null; joint: number; onJointChange: (joint: number) => void;
+  selection: Selection; clock: Clock; seek: (time: number) => void;
 }) {
+  const [showJointSpeed, setShowJointSpeed] = useState(true);
   const mode = selection === 'velocity_central' ? 'central' : 'backward';
   const velocity: Series[] = useMemo(() => (selection === 'all' ? ['backward', 'central'] as const : [mode] as const).map(method => ({
     name: method === 'central' ? 'Trung tâm' : 'Lùi', color: method === 'central' ? '#725195' : '#215f9d',
@@ -110,12 +112,21 @@ export function Charts({ report, joint, selection, clock, seek }: {
       <div className="trace-legend"><span><i className="solid-line" /> Trực tiếp</span><span><i className="dashed-line" /> Nội suy / điền</span><span><i className="edge-box" /> Thiếu ở biên</span></div>
       <Plot title="Góc thân" unit="độ" points={trace.samples} duration={report.duration} series={angle} clock={clock} seek={seek} />
       <Plot title="Dịch chuyển tâm hông" unit="tọa độ ảnh chuẩn hóa" points={trace.samples} duration={report.duration} series={hips} clock={clock} seek={seek} />
-      <Plot title={`Tốc độ tương đối · ${joints[joint]}`} unit="tọa độ tương đối / s" points={trace.samples} duration={report.duration} series={velocity} clock={clock} seek={seek} />
+      <div className="joint-controls">
+        <label className="switch-label"><input type="checkbox" checked={showJointSpeed} onChange={event => setShowJointSpeed(event.target.checked)} />
+          <span className="switch" /> Tốc độ theo bộ phận</label>
+        {showJointSpeed && <label className="joint-select"><Crosshair size={16} aria-hidden="true" />
+          <select aria-label="Mốc cơ thể" value={joint} onChange={event => onJointChange(Number(event.target.value))}>
+            {joints.map((name, i) => <option key={name} value={i}>{i} · {name}</option>)}
+          </select>
+        </label>}
+      </div>
+      {showJointSpeed && <Plot title={`Tốc độ tương đối · ${joints[joint]}`} unit="tọa độ tương đối / s" points={trace.samples} duration={report.duration} series={velocity} clock={clock} seek={seek} />}
       <p className="panel-foot">
-        {selection === 'stgcn' ? 'Vanilla ST-GCN không nhận kênh vận tốc.' :
-          selection === 'motion_svm' ? 'Motion-SVM tổng hợp tốc độ của các khớp, không dùng riêng cổ tay.' :
-            'ME-STGCN-TA nhận hai thành phần vận tốc x/y của 33 mốc, không dùng riêng độ lớn của mốc đang xem.'}
-        {' Biểu đồ không phải điểm ngã.'}
+        {showJointSpeed && (selection === 'stgcn' ? 'Vanilla ST-GCN không nhận kênh vận tốc. ' :
+          selection === 'motion_svm' ? 'Motion-SVM tổng hợp tốc độ của các khớp, không dùng riêng mốc đang xem. ' :
+            'ME-STGCN-TA nhận hai thành phần vận tốc x/y của 33 mốc, không dùng riêng độ lớn của mốc đang xem. ')}
+        Biểu đồ không phải điểm ngã.
       </p>
     </> : <div className="empty-trace"><Activity size={26} strokeWidth={1.4} />
       {report?.status === 'insufficient_pose' ? 'Không đủ pose để tạo chuỗi đặc trưng.' : 'Chưa có kết quả phân tích.'}</div>}

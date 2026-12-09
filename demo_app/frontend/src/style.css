@@ -74,10 +74,6 @@ main { max-width: 1528px; padding: 24px; margin: 0 auto; }
 .screen canvas { pointer-events: none; }
 .video-empty { display: grid; justify-items: center; gap: 10px; color: #d6e2ef; padding: 18px; text-align: center; }
 .error-overlay { position: relative; background: #202831; }
-.pose-tag { position: absolute; top: 10px; left: 10px; padding: 4px 8px; border-radius: 5px; background: #182a37eb; color: #fff; display: flex; align-items: center; gap: 6px; font-size: 12px; }
-.pose-tag i { width: 7px; height: 7px; border-radius: 50%; background: #63e3ab; }
-.pose-tag.interpolated i { background: #93c6ff; }
-.pose-tag.missing i { background: #ffcc60; }
 .video-controls { display: flex; gap: 4px; align-items: center; padding: 5px 8px; min-height: 45px; }
 .icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 5px; border: 1px solid transparent; background: none; color: inherit; padding: 0; }
 .icon svg { width: 17px; height: 17px; }
@@ -147,6 +143,7 @@ main { max-width: 1528px; padding: 24px; margin: 0 auto; }
 .formula-note strong { display: block; }
 .trace-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 14px 2px; color: var(--muted); font-size: 11.5px; }
 .trace-legend span { display: flex; gap: 5px; align-items: center; }
+.joint-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding: 6px 14px; }
 .solid-line, .dashed-line { width: 15px; border-bottom: 2px solid #38756c; }
 .dashed-line { border-bottom-style: dashed; }
 .edge-box { background: #f7e9bf; width: 11px; height: 8px; }
@@ -156,7 +153,7 @@ main { max-width: 1528px; padding: 24px; margin: 0 auto; }
 .plot figcaption small { color: var(--muted); margin-left: 7px; font-size: 11px; }
 .plot-value { font-size: 12px; font-variant-numeric: tabular-nums; color: #204f8d; font-weight: 650; text-align: right; }
 .plot-area { position: relative; min-height: 94px; }
-.plot svg { display: block; }
+.plot svg { display: block; max-width: 100%; }
 .plot svg text { fill: #526477; font-size: 10.5px; font-variant-numeric: tabular-nums; }
 .gridline { stroke: #e3e9f0; stroke-width: 1; shape-rendering: crispEdges; }
 .plot-seek { position: absolute; top: 0; width: auto; bottom: 13px; margin: 0; opacity: 0; cursor: crosshair; }
